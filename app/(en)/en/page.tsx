@@ -6,9 +6,9 @@ import { genPageMetadata } from '@/app/seo'
 import { isEnglishPost } from '@/lib/i18n'
 
 export const metadata = genPageMetadata({
-  title: 'AI Outlook',
+  title: 'Software Engineer · Applied AI & Production Systems',
   description:
-    'A biweekly outlook on AI markets, technology shifts, agent systems, and future scenarios.',
+    'Projects and selected field notes on applied AI, production software, governance, and public futures.',
   locale: 'en',
   alternates: {
     canonical: '/en',

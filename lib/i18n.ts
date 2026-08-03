@@ -7,6 +7,9 @@ const LOCALE_ROUTE_PAIRS = [
   ['/blog', '/en/blog'],
   ['/tags', '/en/tags'],
   ['/projects', '/en/projects'],
+  ['/projects/htp-ai-reflection', '/en/projects/htp-ai-reflection'],
+  ['/projects/production-deployment', '/en/projects/production-deployment'],
+  ['/research', '/en/research'],
   ['/resume', '/en/resume'],
   ['/about', '/en/about'],
 ] as const

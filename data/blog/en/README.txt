@@ -1,6 +1,6 @@
-ENGLISH AI OUTLOOK
+ENGLISH WRITING
 
-Publish one English analysis every two weeks in this directory. Use a lowercase kebab-case file name such as ai-outlook-2026-08-03.mdx.
+Publish selected English analyses and project notes in this directory. Use a lowercase kebab-case file name such as ai-outlook-2026-08-03.mdx.
 
 Required frontmatter:
 

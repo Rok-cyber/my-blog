@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title description">
+  <title id="title">Production deployment workflow</title>
+  <desc id="description">A deployment pipeline connecting an image, device, monitoring service, and operator</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#181715"/>
+      <stop offset="1" stop-color="#3a1914"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" rx="44" fill="url(#bg)"/>
+  <g fill="none" stroke="#d88e71" stroke-width="6">
+    <path d="M245 375h170M515 375h170M785 375h170"/>
+    <path d="m397 354 22 21-22 21M667 354l22 21-22 21M937 354l22 21-22 21"/>
+  </g>
+  <g fill="#252320" stroke="#e6dfd8" stroke-width="3">
+    <rect x="95" y="265" width="150" height="220" rx="26"/>
+    <rect x="415" y="265" width="100" height="220" rx="22"/>
+    <rect x="685" y="265" width="100" height="220" rx="22"/>
+    <rect x="955" y="265" width="150" height="220" rx="26"/>
+  </g>
+  <g fill="#f5f0e8" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="170" y="355" font-size="27">IMAGE</text><text x="170" y="398" font-size="20" opacity=".65">versioned</text>
+    <text x="465" y="355" font-size="27">EDGE</text><text x="465" y="398" font-size="20" opacity=".65">first boot</text>
+    <text x="735" y="355" font-size="27">SYNC</text><text x="735" y="398" font-size="20" opacity=".65">telemetry</text>
+    <text x="1030" y="355" font-size="27">OPS</text><text x="1030" y="398" font-size="20" opacity=".65">observe</text>
+  </g>
+  <text x="82" y="104" fill="#d88e71" font-family="Arial, sans-serif" font-size="24" letter-spacing="7">REPEATABLE DELIVERY</text>
+  <text x="82" y="164" fill="#faf9f5" font-family="Georgia, serif" font-size="48">From manual setup to an observable workflow</text>
+</svg>

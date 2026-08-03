@@ -3,6 +3,7 @@ import { MDXLayoutRenderer } from 'pliny/mdx-components'
 import AuthorLayout from '@/layouts/AuthorLayout'
 import { coreContent } from 'pliny/utils/contentlayer'
 import { genPageMetadata } from 'app/seo'
+import PersonJsonLd from '@/components/PersonJsonLd'
 
 export const metadata = genPageMetadata({
   title: '소개',
@@ -20,6 +21,7 @@ export default function Page() {
 
   return (
     <>
+      <PersonJsonLd />
       <AuthorLayout content={mainContent}>
         <MDXLayoutRenderer code={author.body.code} />
       </AuthorLayout>

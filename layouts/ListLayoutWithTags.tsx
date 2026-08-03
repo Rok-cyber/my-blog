@@ -82,13 +82,13 @@ export default function ListLayoutWithTags({
   return (
     <div lang={isEnglish ? 'en' : 'ko'} className="py-14 sm:py-20">
       <header className="max-w-4xl">
-        <p className="eyebrow">{isEnglish ? 'Biweekly AI outlook' : 'Writing archive'}</p>
+        <p className="eyebrow">{isEnglish ? 'Selected field notes' : '글 아카이브'}</p>
         <h1 className="font-display mt-4 text-5xl leading-tight tracking-[-0.055em] sm:text-7xl">
           {title}
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-400">
           {isEnglish
-            ? 'Independent analysis of AI markets, technology shifts, agent systems, and the futures they may create—published every two weeks.'
+            ? 'Selected field notes on applied AI, production software, governance, and the futures these systems may create.'
             : 'AI 시스템과 거버넌스를 중심으로, 구현을 위한 소프트웨어와 도시·공공 영역의 적용을 기록합니다.'}
         </p>
       </header>
@@ -133,7 +133,7 @@ export default function ListLayoutWithTags({
           {!displayPosts.length && (
             <p className="rounded-xl bg-gray-100 p-8 text-gray-600 dark:bg-gray-900 dark:text-gray-400">
               {isEnglish
-                ? 'The first English AI outlook is coming soon. New analysis will be published every two weeks.'
+                ? 'No English writing is available in this topic yet.'
                 : '이 주제의 글이 아직 없습니다.'}
             </p>
           )}
@@ -146,8 +146,9 @@ export default function ListLayoutWithTags({
                     <time dateTime={date}>{formatDate(date, isEnglish ? 'en-US' : 'ko-KR')}</time>
                     <span aria-hidden="true">·</span>
                     <span>
-                      {Math.max(1, Math.round(readingTime?.minutes || 1))}{' '}
-                      {isEnglish ? 'min read' : '분 읽기'}
+                      {isEnglish
+                        ? `${Math.max(1, Math.round(readingTime?.minutes || 1))} min read`
+                        : `${Math.max(1, Math.round(readingTime?.minutes || 1))}분 읽기`}
                     </span>
                   </div>
                   <h2 className="font-display mt-4 text-3xl leading-[1.16] tracking-[-0.04em] sm:text-4xl">

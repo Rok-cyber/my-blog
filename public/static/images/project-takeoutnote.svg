@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title description">
+  <title id="title">TakeOutNote application</title>
+  <desc id="description">A stylized note editor and commerce interface</desc>
+  <rect width="1200" height="750" rx="44" fill="#f5f0e8"/>
+  <rect x="78" y="92" width="1044" height="566" rx="30" fill="#faf9f5" stroke="#d2cac1" stroke-width="4"/>
+  <rect x="78" y="92" width="235" height="566" rx="30" fill="#252320"/>
+  <circle cx="133" cy="155" r="20" fill="#cc785c"/>
+  <path d="M180 143h82M180 164h58M125 234h132M125 282h105M125 330h123" stroke="#aaa198" stroke-width="13" stroke-linecap="round"/>
+  <rect x="375" y="152" width="419" height="28" rx="14" fill="#843f30"/>
+  <path d="M375 239h634M375 290h554M375 341h603M375 392h488" stroke="#d2cac1" stroke-width="14" stroke-linecap="round"/>
+  <rect x="375" y="486" width="182" height="94" rx="18" fill="#effaf7" stroke="#83d2c2" stroke-width="3"/>
+  <rect x="581" y="486" width="182" height="94" rx="18" fill="#fcf5f2" stroke="#e3ad98" stroke-width="3"/>
+  <text x="375" y="115" fill="#a04f38" font-family="Arial, sans-serif" font-size="21" letter-spacing="5">NOTES · AUTH · COMMERCE</text>
+</svg>

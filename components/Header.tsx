@@ -46,7 +46,7 @@ const Header = () => {
             className="group flex items-center gap-3"
           >
             <span className="bg-primary-700 group-hover:bg-primary-800 flex h-9 w-9 items-center justify-center rounded-lg text-sm font-semibold text-white transition-colors">
-              SR
+              SL
             </span>
             <span className="font-display text-xl tracking-[-0.03em] text-gray-950 dark:text-gray-50">
               Seongrok Lee

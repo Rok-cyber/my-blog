@@ -11,7 +11,7 @@ const TOPICS = {
   ko: [
     {
       number: '01',
-      role: 'Primary field',
+      role: '핵심 분야',
       title: 'AI Systems & Governance',
       description: '에이전트형 AI의 권한, 책임, 감사 가능성과 실제 가치를 연구합니다.',
       href: '/tags/ai',
@@ -19,47 +19,45 @@ const TOPICS = {
     },
     {
       number: '02',
-      role: 'Implementation layer',
+      role: '구현 영역',
       title: 'Software Engineering',
       description: 'AI 아이디어를 검증 가능한 제품과 안정적인 운영 시스템으로 구현합니다.',
-      href: '/tags/개발-회고',
+      href: '/projects',
       primary: false,
     },
     {
       number: '03',
-      role: 'Application domain',
+      role: '확장 영역',
       title: 'Public & Urban Futures',
       description: 'AI와 기술을 도시·공공 문제에 적용하며 새로운 가능성을 탐색합니다.',
-      href: '/tags/대구',
+      href: '/research',
       primary: false,
     },
   ],
   en: [
     {
       number: '01',
-      role: 'Primary signal',
-      title: 'AI Markets',
-      description:
-        'Capital, adoption, competition, and the signals that reveal where AI is moving.',
-      href: '/en/blog',
+      role: 'Primary field',
+      title: 'Applied AI Systems',
+      description: 'Evaluation, safety, governance, and the product systems that make AI useful.',
+      href: '/en/projects',
       primary: true,
     },
     {
       number: '02',
-      role: 'Technology layer',
-      title: 'AI Systems & Agents',
-      description:
-        'Models, agents, infrastructure, and the engineering choices behind real systems.',
-      href: '/en/blog',
+      role: 'Implementation layer',
+      title: 'Production Software',
+      description: 'Backend systems, deployment automation, testing, and operational reliability.',
+      href: '/en/projects',
       primary: false,
     },
     {
       number: '03',
-      role: 'Forecasting layer',
-      title: 'Future Scenarios',
+      role: 'Research layer',
+      title: 'Public Futures',
       description:
-        'Evidence-based forecasts for work, governance, public life, and emerging risks.',
-      href: '/en/blog',
+        'Independent research connecting technology, institutions, cities, and public life.',
+      href: '/en/research',
       primary: false,
     },
   ],
@@ -67,24 +65,26 @@ const TOPICS = {
 
 const COPY = {
   ko: {
-    featuredEyebrow: 'Featured AI note',
-    featuredTitle: 'AI에서 시작하는 글',
+    featuredEyebrow: '대표 AI 글',
+    featuredTitle: 'AI 시스템에 관한 글',
     allPosts: '모든 글',
     readTime: '분 읽기',
-    keepReading: '계속 읽기',
-    moreEyebrow: 'More notes',
+    keepReading: '글 읽기',
+    moreEyebrow: '최근 기록',
     moreTitle: '최근 기록',
     frameworkTitle: 'AI를 중심으로 확장하는 세 개의 층',
+    frameworkEyebrow: '작업 프레임워크',
   },
   en: {
-    featuredEyebrow: 'Latest AI outlook',
-    featuredTitle: 'Signals worth watching',
+    featuredEyebrow: 'Featured writing',
+    featuredTitle: 'Applied AI in practice',
     allPosts: 'All writing',
     readTime: 'min read',
     keepReading: 'Continue reading',
-    moreEyebrow: 'More outlooks',
-    moreTitle: 'Recent analysis',
-    frameworkTitle: 'Three layers for reading the AI future',
+    moreEyebrow: 'Recent notes',
+    moreTitle: 'Recent writing',
+    frameworkTitle: 'Three layers of the work',
+    frameworkEyebrow: 'Working framework',
   },
 }
 
@@ -137,7 +137,9 @@ export default function Home({
                   <time dateTime={featured.date}>{formatDate(featured.date, dateLocale)}</time>
                   <span aria-hidden="true">·</span>
                   <span>
-                    {Math.max(1, Math.round(featured.readingTime?.minutes || 1))} {copy.readTime}
+                    {locale === 'en'
+                      ? `${Math.max(1, Math.round(featured.readingTime?.minutes || 1))} ${copy.readTime}`
+                      : `${Math.max(1, Math.round(featured.readingTime?.minutes || 1))}${copy.readTime}`}
                   </span>
                 </div>
                 <h3 className="font-display text-4xl leading-[1.12] tracking-[-0.045em] text-gray-950 sm:text-5xl dark:text-gray-50">
@@ -164,26 +166,28 @@ export default function Home({
         <section className="grid gap-8 border-t border-gray-200 pt-8 lg:grid-cols-[1.1fr_0.9fr] dark:border-gray-800">
           <div className="rounded-2xl bg-gray-950 p-8 text-gray-50 sm:p-12 dark:border dark:border-gray-800">
             <p className="text-primary-400 text-xs font-semibold tracking-[0.18em] uppercase">
-              English edition
+              English portfolio
             </p>
             <h2 className="font-display mt-8 max-w-xl text-4xl leading-[1.08] tracking-[-0.045em] sm:text-5xl">
-              The first biweekly AI outlook is on its way.
+              Selected English project notes are on the way.
             </h2>
             <p className="mt-6 max-w-xl leading-7 text-gray-300">
-              Each edition will connect market signals, technology shifts, and future
-              scenarios—without losing sight of systems, evidence, or responsibility.
+              English writing will focus on project evidence, applied AI systems, and responsible
+              operations.
             </p>
           </div>
           <div className="card-surface flex flex-col justify-between p-8 sm:p-10">
             <div>
-              <p className="eyebrow">Publishing rhythm</p>
-              <p className="font-display mt-6 text-4xl tracking-[-0.045em]">Every two weeks</p>
+              <p className="eyebrow">Editorial approach</p>
+              <p className="font-display mt-6 text-4xl tracking-[-0.045em]">
+                Evidence before cadence
+              </p>
               <p className="mt-5 leading-7 text-gray-600 dark:text-gray-300">
-                AI markets · emerging technology · agents · governance · long-range forecasts
+                Applied AI · production systems · governance · public futures
               </p>
             </div>
             <Link href="/en/about" className="text-link mt-10">
-              About the perspective <span aria-hidden="true">→</span>
+              About the work <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
@@ -229,7 +233,7 @@ export default function Home({
       )}
 
       <section>
-        <p className="eyebrow">AI-first framework</p>
+        <p className="eyebrow">{copy.frameworkEyebrow}</p>
         <h2 className="section-title mt-3">{copy.frameworkTitle}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-[1.2fr_1fr_1fr]">
           {topics.map((topic) => (

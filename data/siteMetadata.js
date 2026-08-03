@@ -9,13 +9,13 @@ const siteMetadata = {
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.seongroklee.com',
   siteRepo: 'https://github.com/Rok-cyber/my-blog',
-  siteLogo: `${process.env.BASE_PATH || ''}/static/images/avatar.png`,
-  socialBanner: `${process.env.BASE_PATH || ''}/og.png`,
-  email: 'rockbnoc@gmail.com',
+  siteLogo: `${process.env.BASE_PATH || ''}/static/images/avatar-monogram.svg`,
+  socialBanner: `${process.env.BASE_PATH || ''}/og.jpg`,
+  email: 'rokbnoc@gmail.com',
   github: 'https://github.com/Rok-cyber',
   facebook: '',
   youtube: '',
-  linkedin: 'https://www.linkedin.com/in/ethan-lee-16063b257/',
+  linkedin: 'https://www.linkedin.com/in/seongrok-lee-16063b257/',
   instagram: 'https://www.instagram.com/rok_801/?__pwa=1',
   medium: '',
   bluesky: '',
@@ -80,7 +80,7 @@ const siteMetadata = {
   search: {
     provider: 'kbar', // kbar or algolia
     kbarConfig: {
-      searchDocumentsPath: `${process.env.BASE_PATH || ''}/search.json`, // path to load documents to search
+      searchDocumentsPath: `${process.env.BASE_PATH || ''}/search-ko.json`,
     },
     // provider: 'algolia',
     // algoliaConfig: {

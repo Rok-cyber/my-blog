@@ -10,6 +10,7 @@ import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
 import type { SiteLocale } from '@/lib/i18n'
 import { ThemeProviders } from './theme-providers'
+import WebSiteJsonLd from '@/components/WebSiteJsonLd'
 
 export default function SiteLayout({
   children,
@@ -52,6 +53,7 @@ export default function SiteLayout({
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181715" />
       </head>
       <body className="bg-gray-50 pl-[calc(100vw-100%)] text-gray-950 antialiased dark:bg-gray-950 dark:text-gray-50">
+        <WebSiteJsonLd locale={locale} />
         <a
           href="#main-content"
           className="bg-primary-800 sr-only z-100 rounded-md px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

@@ -8,6 +8,7 @@ import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 import { formatDate } from '@/lib/formatDate'
+import PostTableOfContents from '@/components/PostTableOfContents'
 
 interface LayoutProps {
   content: CoreContent<Blog>
@@ -18,7 +19,7 @@ interface LayoutProps {
 }
 
 export default function PostLayout({ content, authorDetails, next, prev, children }: LayoutProps) {
-  const { path, slug, date, title, summary, tags, readingTime, language } = content
+  const { path, slug, date, title, summary, tags, readingTime, language, toc } = content
   const isEnglish = language === 'en'
   const locale = isEnglish ? 'en' : 'ko'
   const listPath = isEnglish ? '/en/blog' : '/blog'
@@ -47,8 +48,9 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
             <time dateTime={date}>{formatDate(date, isEnglish ? 'en-US' : 'ko-KR')}</time>
             <span aria-hidden="true">·</span>
             <span>
-              {Math.max(1, Math.round(readingTime?.minutes || 1))}{' '}
-              {isEnglish ? 'min read' : '분 읽기'}
+              {isEnglish
+                ? `${Math.max(1, Math.round(readingTime?.minutes || 1))} min read`
+                : `${Math.max(1, Math.round(readingTime?.minutes || 1))}분 읽기`}
             </span>
             <span aria-hidden="true">·</span>
             <span>{authorDetails.map((author) => author.name).join(', ')}</span>
@@ -97,6 +99,10 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
             </aside>
 
             <div className="min-w-0">
+              <PostTableOfContents
+                toc={toc as { value: string; url: string; depth: number }[]}
+                locale={locale}
+              />
               <div className="prose dark:prose-invert max-w-none">{children}</div>
 
               {tags && (

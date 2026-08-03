@@ -138,7 +138,11 @@ export default function SearchButton({ locale }: { locale: SiteLocale }) {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   aria-label={isEnglish ? 'Search writing' : '글 검색'}
-                  placeholder={isEnglish ? 'Search writing…' : '글 제목, 내용 또는 주제 검색…'}
+                  placeholder={
+                    isEnglish
+                      ? 'Search titles, summaries, or topics…'
+                      : '글 제목, 요약 또는 주제 검색…'
+                  }
                   className="h-14 min-w-0 flex-1 border-0 bg-transparent text-base text-gray-950 outline-none placeholder:text-gray-500 focus:ring-0 dark:text-gray-50"
                 />
                 <button
