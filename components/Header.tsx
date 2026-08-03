@@ -9,7 +9,7 @@ import ThemeSwitch from './ThemeSwitch'
 import SearchButton from './SearchButton'
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { getLanguageSwitchHref, localeFromPathname } from '@/lib/i18n'
+import { getLanguageSwitchHref, LOCALE_COOKIE_NAME, localeFromPathname } from '@/lib/i18n'
 import translationData from '../app/translation-data.json'
 
 const Header = () => {
@@ -18,6 +18,12 @@ const Header = () => {
   const isEnglish = locale === 'en'
   const navLinks = isEnglish ? englishHeaderNavLinks : headerNavLinks
   const languageHref = getLanguageSwitchHref(pathname, translationData as Record<string, string>)
+
+  const saveLanguagePreference = () => {
+    const selectedLocale = isEnglish ? 'ko' : 'en'
+    const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+    document.cookie = `${LOCALE_COOKIE_NAME}=${selectedLocale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`
+  }
 
   useEffect(() => {
     document.documentElement.lang = isEnglish ? 'en' : 'ko'
@@ -68,12 +74,18 @@ const Header = () => {
               hrefLang={isEnglish ? 'ko' : 'en'}
               className="hover:border-primary-400 hover:text-primary-700 dark:hover:text-primary-300 hidden min-h-9 items-center rounded-full border border-gray-300 px-3 text-xs font-semibold transition-colors sm:inline-flex dark:border-gray-700"
               aria-label={isEnglish ? '한국어로 보기' : 'View in English'}
+              onClick={saveLanguagePreference}
             >
               {isEnglish ? '한국어' : 'EN'}
             </Link>
             <SearchButton />
             <ThemeSwitch />
-            <MobileNav links={navLinks} languageHref={languageHref} isEnglish={isEnglish} />
+            <MobileNav
+              links={navLinks}
+              languageHref={languageHref}
+              isEnglish={isEnglish}
+              onLanguageSwitch={saveLanguagePreference}
+            />
           </div>
         </div>
       </SectionContainer>

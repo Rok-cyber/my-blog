@@ -1,5 +1,41 @@
 export type SiteLocale = 'ko' | 'en'
 
+export const LOCALE_COOKIE_NAME = 'site-locale'
+
+export function preferredLocaleFromAcceptLanguage(
+  acceptLanguage: string | null
+): SiteLocale | null {
+  if (!acceptLanguage) return null
+
+  const supportedPreferences = acceptLanguage
+    .split(',')
+    .map((entry, index) => {
+      const [rawTag, ...parameters] = entry.trim().toLowerCase().split(';')
+      const qualityParameter = parameters.find((parameter) => parameter.trim().startsWith('q='))
+      const parsedQuality = qualityParameter
+        ? Number.parseFloat(qualityParameter.trim().slice(2))
+        : 1
+
+      return {
+        index,
+        locale:
+          rawTag === 'ko' || rawTag.startsWith('ko-')
+            ? 'ko'
+            : rawTag === 'en' || rawTag.startsWith('en-')
+              ? 'en'
+              : null,
+        quality: Number.isFinite(parsedQuality) ? parsedQuality : 0,
+      }
+    })
+    .filter(
+      (preference): preference is { index: number; locale: SiteLocale; quality: number } =>
+        preference.locale !== null && preference.quality > 0
+    )
+    .sort((a, b) => b.quality - a.quality || a.index - b.index)
+
+  return supportedPreferences[0]?.locale || null
+}
+
 export function localeFromPathname(pathname: string): SiteLocale {
   return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ko'
 }
