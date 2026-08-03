@@ -25,6 +25,7 @@ import rehypePresetMinify from 'rehype-preset-minify'
 import siteMetadata from './data/siteMetadata'
 import { allCoreContent, sortPosts } from 'pliny/utils/contentlayer.js'
 import prettier from 'prettier'
+import type { Blog as BlogDocument } from 'contentlayer/generated'
 
 const root = process.cwd()
 const isProduction = process.env.NODE_ENV === 'production'
@@ -72,7 +73,7 @@ const computedFields: ComputedFields = {
 /**
  * Count the occurrences of all tags across blog posts and write to json file
  */
-async function createTagCount(allBlogs) {
+async function createTagCount(allBlogs: BlogDocument[]) {
   const countTags = (language: 'ko' | 'en') => {
     const tagCount: Record<string, number> = {}
     allBlogs.forEach((file) => {
@@ -100,24 +101,28 @@ async function createTagCount(allBlogs) {
   const englishFormatted = await prettier.format(JSON.stringify(englishTagCount, null, 2), {
     parser: 'json',
   })
-  writeFileSync('./app/tag-data.json', formatted)
-  writeFileSync('./app/en/tag-data.json', englishFormatted)
+  writeFileSync('./app/generated/tag-data-ko.json', formatted)
+  writeFileSync('./app/generated/tag-data-en.json', englishFormatted)
 }
 
-function createSearchIndex(allBlogs) {
-  if (
-    siteMetadata?.search?.provider === 'kbar' &&
-    siteMetadata.search.kbarConfig.searchDocumentsPath
-  ) {
-    writeFileSync(
-      `public/${path.basename(siteMetadata.search.kbarConfig.searchDocumentsPath)}`,
-      JSON.stringify(allCoreContent(sortPosts(allBlogs.filter((post) => post.draft !== true))))
+function createSearchIndex(allBlogs: BlogDocument[]) {
+  const publishedPosts = allBlogs.filter((post) => post.draft !== true)
+  const writeLocaleIndex = (language: 'ko' | 'en') => {
+    const posts = publishedPosts.filter((post) =>
+      language === 'en' ? post.language === 'en' : post.language !== 'en'
     )
-    console.log('Local search index generated...')
+    writeFileSync(
+      `public/search-${language}.json`,
+      JSON.stringify(allCoreContent(sortPosts(posts)))
+    )
   }
+
+  writeLocaleIndex('ko')
+  writeLocaleIndex('en')
+  console.log('Localized search indexes generated...')
 }
 
-async function createTranslationMap(allBlogs) {
+async function createTranslationMap(allBlogs: BlogDocument[]) {
   const translationMap: Record<string, string> = {}
   const translationKeys = new Set(
     allBlogs
@@ -140,7 +145,7 @@ async function createTranslationMap(allBlogs) {
   const formatted = await prettier.format(JSON.stringify(translationMap, null, 2), {
     parser: 'json',
   })
-  writeFileSync('./app/translation-data.json', formatted)
+  writeFileSync('./app/generated/translation-data.json', formatted)
 }
 
 export const Blog = defineDocumentType(() => ({
@@ -173,7 +178,10 @@ export const Blog = defineDocumentType(() => ({
         datePublished: doc.date,
         dateModified: doc.lastmod || doc.date,
         description: doc.summary,
-        image: doc.images ? doc.images[0] : siteMetadata.socialBanner,
+        image: new URL(
+          doc.images ? doc.images[0] : siteMetadata.socialBanner,
+          siteMetadata.siteUrl
+        ).toString(),
         inLanguage: doc.language === 'en' ? 'en-US' : 'ko-KR',
         url:
           doc.language === 'en'

@@ -23,7 +23,7 @@ export default function Comments({ slug, locale = 'ko' }: { slug: string; locale
       {loadComments ? (
         <CommentsComponent commentsConfig={commentsConfig} slug={slug} />
       ) : (
-        <button onClick={() => setLoadComments(true)}>
+        <button className="button-secondary" onClick={() => setLoadComments(true)}>
           {locale === 'en' ? 'Load comments' : '댓글 불러오기'}
         </button>
       )}

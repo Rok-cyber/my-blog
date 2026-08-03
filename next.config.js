@@ -4,16 +4,23 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 })
 
-// You might need to insert additional domains in script-src if you are using external services
+const isDevelopment = process.env.NODE_ENV !== 'production'
+
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app analytics.umami.is;
+  script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''} https://giscus.app https://analytics.umami.is https://cloud.umami.is https://us.umami.is;
   style-src 'self' 'unsafe-inline';
-  img-src * blob: data:;
-  media-src *.s3.amazonaws.com;
-  connect-src *;
-  font-src 'self';
-  frame-src giscus.app
+  img-src 'self' https: blob: data:;
+  media-src 'self' https://*.s3.amazonaws.com;
+  connect-src 'self' https://giscus.app https://analytics.umami.is https://cloud.umami.is https://api-gateway.umami.dev https://us.umami.is;
+  font-src 'self' data:;
+  frame-src https://giscus.app;
+  worker-src 'self' blob:;
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self';
+  frame-ancestors 'none';
+  ${isDevelopment ? '' : 'upgrade-insecure-requests;'}
 `
 
 const securityHeaders = [
@@ -52,7 +59,25 @@ const securityHeaders = [
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), geolocation=()',
   },
+  {
+    key: 'Cross-Origin-Opener-Policy',
+    value: 'same-origin-allow-popups',
+  },
+  {
+    key: 'Cross-Origin-Resource-Policy',
+    value: 'same-site',
+  },
+  {
+    key: 'X-Permitted-Cross-Domain-Policies',
+    value: 'none',
+  },
 ]
+
+const cacheHeaders = {
+  images: 'public, max-age=86400, stale-while-revalidate=604800',
+  generated: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+  favicons: 'public, max-age=604800, stale-while-revalidate=2592000',
+}
 
 const output = process.env.EXPORT ? 'export' : undefined
 const basePath = process.env.BASE_PATH || undefined
@@ -67,7 +92,11 @@ module.exports = () => {
     output,
     basePath,
     reactStrictMode: true,
+    poweredByHeader: false,
     trailingSlash: false,
+    experimental: {
+      globalNotFound: true,
+    },
     pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
     eslint: {
       dirs: ['app', 'components', 'layouts', 'scripts'],
@@ -86,6 +115,26 @@ module.exports = () => {
         {
           source: '/(.*)',
           headers: securityHeaders,
+        },
+        {
+          source: '/static/images/:path*',
+          headers: [{ key: 'Cache-Control', value: cacheHeaders.images }],
+        },
+        {
+          source: '/static/favicons/:path*',
+          headers: [{ key: 'Cache-Control', value: cacheHeaders.favicons }],
+        },
+        ...['/search-ko.json', '/search-en.json', '/feed.xml', '/en/feed.xml'].map((source) => ({
+          source,
+          headers: [{ key: 'Cache-Control', value: cacheHeaders.generated }],
+        })),
+        {
+          source: '/tags/:path*/feed.xml',
+          headers: [{ key: 'Cache-Control', value: cacheHeaders.generated }],
+        },
+        {
+          source: '/en/tags/:path*/feed.xml',
+          headers: [{ key: 'Cache-Control', value: cacheHeaders.generated }],
         },
       ]
     },

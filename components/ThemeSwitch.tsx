@@ -11,6 +11,7 @@ import {
   RadioGroup,
   Transition,
 } from '@headlessui/react'
+import type { SiteLocale } from '@/lib/i18n'
 
 const Sun = () => (
   <svg
@@ -54,9 +55,10 @@ const Monitor = () => (
 )
 const Blank = () => <svg className="h-6 w-6" />
 
-const ThemeSwitch = () => {
+const ThemeSwitch = ({ locale }: { locale: SiteLocale }) => {
   const [mounted, setMounted] = useState(false)
   const { theme, setTheme, resolvedTheme } = useTheme()
+  const isEnglish = locale === 'en'
 
   // When mounted on client, now we can show the UI
   useEffect(() => setMounted(true), [])
@@ -65,7 +67,10 @@ const ThemeSwitch = () => {
     <div className="flex items-center">
       <Menu as="div" className="relative inline-block text-left">
         <div className="hover:text-primary-500 dark:hover:text-primary-400 flex items-center justify-center">
-          <MenuButton aria-label="Theme switcher">
+          <MenuButton
+            aria-label={isEnglish ? 'Theme switcher' : '테마 선택'}
+            className="flex h-10 w-10 items-center justify-center rounded-lg"
+          >
             {mounted ? resolvedTheme === 'dark' ? <Moon /> : <Sun /> : <Blank />}
           </MenuButton>
         </div>
@@ -78,7 +83,10 @@ const ThemeSwitch = () => {
           leaveFrom="transform opacity-100 scale-100"
           leaveTo="transform opacity-0 scale-95"
         >
-          <MenuItems className="ring-opacity-5 absolute right-0 z-50 mt-2 w-32 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black focus:outline-hidden dark:bg-gray-800">
+          <MenuItems
+            aria-label={isEnglish ? 'Theme switcher' : '테마 선택'}
+            className="ring-opacity-5 absolute right-0 z-50 mt-2 w-32 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black focus:outline-hidden dark:bg-gray-800"
+          >
             <RadioGroup value={theme} onChange={setTheme}>
               <div className="p-1">
                 <Radio value="light">
@@ -90,7 +98,7 @@ const ThemeSwitch = () => {
                         <div className="mr-2">
                           <Sun />
                         </div>
-                        Light
+                        {isEnglish ? 'Light' : '밝게'}
                       </button>
                     )}
                   </MenuItem>
@@ -106,7 +114,7 @@ const ThemeSwitch = () => {
                         <div className="mr-2">
                           <Moon />
                         </div>
-                        Dark
+                        {isEnglish ? 'Dark' : '어둡게'}
                       </button>
                     )}
                   </MenuItem>
@@ -122,7 +130,7 @@ const ThemeSwitch = () => {
                         <div className="mr-2">
                           <Monitor />
                         </div>
-                        System
+                        {isEnglish ? 'System' : '시스템'}
                       </button>
                     )}
                   </MenuItem>

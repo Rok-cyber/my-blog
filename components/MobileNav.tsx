@@ -1,6 +1,6 @@
 'use client'
 
-import { Dialog, DialogPanel, Transition, TransitionChild } from '@headlessui/react'
+import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from '@headlessui/react'
 import { disableBodyScroll, enableBodyScroll, clearAllBodyScrollLocks } from 'body-scroll-lock'
 import { Fragment, useState, useEffect, useRef } from 'react'
 import Link from './Link'
@@ -9,20 +9,28 @@ interface MobileNavProps {
   links: { href: string; title: string }[]
   languageHref: string
   isEnglish: boolean
+  hasLanguageEquivalent: boolean
   onLanguageSwitch: () => void
 }
 
-const MobileNav = ({ links, languageHref, isEnglish, onLanguageSwitch }: MobileNavProps) => {
+const MobileNav = ({
+  links,
+  languageHref,
+  isEnglish,
+  hasLanguageEquivalent,
+  onLanguageSwitch,
+}: MobileNavProps) => {
   const [navShow, setNavShow] = useState(false)
-  const navRef = useRef(null)
+  const navRef = useRef<HTMLElement | null>(null)
 
   const onToggleNav = () => {
     setNavShow((status) => {
-      if (status) {
-        enableBodyScroll(navRef.current)
-      } else {
+      const navElement = navRef.current
+      if (status && navElement) {
+        enableBodyScroll(navElement)
+      } else if (navElement) {
         // Prevent scrolling
-        disableBodyScroll(navRef.current)
+        disableBodyScroll(navElement)
       }
       return !status
     })
@@ -33,9 +41,7 @@ const MobileNav = ({ links, languageHref, isEnglish, onLanguageSwitch }: MobileN
     onToggleNav()
   }
 
-  useEffect(() => {
-    return clearAllBodyScrollLocks
-  })
+  useEffect(() => clearAllBodyScrollLocks, [])
 
   return (
     <>
@@ -73,18 +79,22 @@ const MobileNav = ({ links, languageHref, isEnglish, onLanguageSwitch }: MobileN
             unmount={false}
           >
             <DialogPanel className="fixed inset-0 z-70 h-full w-full bg-gray-50 duration-300 dark:bg-gray-950">
+              <DialogTitle className="sr-only">
+                {isEnglish ? 'Site navigation' : '사이트 메뉴'}
+              </DialogTitle>
               <nav
                 ref={navRef}
+                aria-label={isEnglish ? 'Mobile navigation' : '모바일 메뉴'}
                 className="mx-auto flex h-full max-w-7xl basis-0 flex-col items-start overflow-y-auto px-6 pt-28 text-left"
               >
-                <p className="text-primary-600 mb-8 text-xs font-semibold tracking-[0.18em] uppercase">
+                <p className="text-primary-700 dark:text-primary-400 mb-8 text-xs font-semibold tracking-[0.18em] uppercase">
                   Explore
                 </p>
                 {links.map((link) => (
                   <Link
                     key={link.title}
                     href={link.href}
-                    className="font-display hover:text-primary-600 dark:hover:text-primary-400 mb-2 py-2 pr-4 text-4xl tracking-[-0.04em] text-gray-950 outline-0 dark:text-gray-50"
+                    className="font-display hover:text-primary-600 dark:hover:text-primary-400 mb-2 py-2 pr-4 text-4xl tracking-[-0.04em] text-gray-950 dark:text-gray-50"
                     onClick={onToggleNav}
                   >
                     {link.title}
@@ -96,7 +106,13 @@ const MobileNav = ({ links, languageHref, isEnglish, onLanguageSwitch }: MobileN
                   className="border-primary-300 text-primary-700 dark:border-primary-800 dark:text-primary-300 mt-8 rounded-full border px-4 py-2 text-sm font-semibold"
                   onClick={onLanguageClick}
                 >
-                  {isEnglish ? '한국어로 보기' : 'View in English'}
+                  {hasLanguageEquivalent
+                    ? isEnglish
+                      ? '한국어로 보기'
+                      : 'View in English'
+                    : isEnglish
+                      ? '한국어 사이트'
+                      : 'English site'}
                 </Link>
               </nav>
 

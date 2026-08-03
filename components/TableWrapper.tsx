@@ -1,7 +1,9 @@
-const TableWrapper = ({ children }) => {
+import type { ComponentPropsWithoutRef } from 'react'
+
+const TableWrapper = ({ children, ...rest }: ComponentPropsWithoutRef<'table'>) => {
   return (
     <div className="w-full overflow-x-auto">
-      <table>{children}</table>
+      <table {...rest}>{children}</table>
     </div>
   )
 }

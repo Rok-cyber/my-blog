@@ -126,7 +126,7 @@ function ResumeSection({
   return (
     <section>
       <div className="mb-8 flex items-center gap-4 border-b border-gray-200 pb-4 dark:border-gray-800">
-        <span className="text-primary-600 dark:text-primary-400 text-xs font-semibold">
+        <span className="text-primary-700 dark:text-primary-400 text-xs font-semibold">
           {number}
         </span>
         <h2 className="font-display text-4xl tracking-[-0.045em]">{title}</h2>

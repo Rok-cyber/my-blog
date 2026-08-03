@@ -7,10 +7,14 @@ import SectionContainer from './SectionContainer'
 import MobileNav from './MobileNav'
 import ThemeSwitch from './ThemeSwitch'
 import SearchButton from './SearchButton'
-import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { getLanguageSwitchHref, LOCALE_COOKIE_NAME, localeFromPathname } from '@/lib/i18n'
-import translationData from '../app/translation-data.json'
+import {
+  getLanguageSwitchHref,
+  hasLanguageEquivalent,
+  LOCALE_COOKIE_NAME,
+  localeFromPathname,
+} from '@/lib/i18n'
+import translationData from '@/app/generated/translation-data.json'
 
 const Header = () => {
   const pathname = usePathname()
@@ -18,16 +22,13 @@ const Header = () => {
   const isEnglish = locale === 'en'
   const navLinks = isEnglish ? englishHeaderNavLinks : headerNavLinks
   const languageHref = getLanguageSwitchHref(pathname, translationData as Record<string, string>)
+  const hasEquivalent = hasLanguageEquivalent(pathname, translationData as Record<string, string>)
 
   const saveLanguagePreference = () => {
     const selectedLocale = isEnglish ? 'ko' : 'en'
     const secure = window.location.protocol === 'https:' ? '; Secure' : ''
     document.cookie = `${LOCALE_COOKIE_NAME}=${selectedLocale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`
   }
-
-  useEffect(() => {
-    document.documentElement.lang = isEnglish ? 'en' : 'ko'
-  }, [isEnglish])
 
   let headerClass =
     'w-full border-b border-gray-200/80 bg-gray-50/95 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/92'
@@ -44,7 +45,7 @@ const Header = () => {
             aria-label={siteMetadata.headerTitle}
             className="group flex items-center gap-3"
           >
-            <span className="bg-primary-500 group-hover:bg-primary-600 flex h-9 w-9 items-center justify-center rounded-lg text-sm font-semibold text-white transition-colors">
+            <span className="bg-primary-700 group-hover:bg-primary-800 flex h-9 w-9 items-center justify-center rounded-lg text-sm font-semibold text-white transition-colors">
               SR
             </span>
             <span className="font-display text-xl tracking-[-0.03em] text-gray-950 dark:text-gray-50">
@@ -73,17 +74,26 @@ const Header = () => {
               href={languageHref}
               hrefLang={isEnglish ? 'ko' : 'en'}
               className="hover:border-primary-400 hover:text-primary-700 dark:hover:text-primary-300 hidden min-h-9 items-center rounded-full border border-gray-300 px-3 text-xs font-semibold transition-colors sm:inline-flex dark:border-gray-700"
-              aria-label={isEnglish ? '한국어로 보기' : 'View in English'}
+              aria-label={
+                hasEquivalent
+                  ? isEnglish
+                    ? '한국어로 보기'
+                    : 'View in English'
+                  : isEnglish
+                    ? '한국어 사이트로 이동'
+                    : 'Go to English site'
+              }
               onClick={saveLanguagePreference}
             >
               {isEnglish ? '한국어' : 'EN'}
             </Link>
-            <SearchButton />
-            <ThemeSwitch />
+            <SearchButton locale={locale} />
+            <ThemeSwitch locale={locale} />
             <MobileNav
               links={navLinks}
               languageHref={languageHref}
               isEnglish={isEnglish}
+              hasLanguageEquivalent={hasEquivalent}
               onLanguageSwitch={saveLanguagePreference}
             />
           </div>
