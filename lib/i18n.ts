@@ -59,6 +59,32 @@ export function localeFromPathname(pathname: string): SiteLocale {
   return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ko'
 }
 
+export function getLocalePreferenceHref(locale: SiteLocale, returnTo: string): string {
+  const searchParams = new URLSearchParams({ locale, returnTo })
+  return `/api/locale?${searchParams.toString()}`
+}
+
+export function getSafeLocaleReturnTo(locale: SiteLocale, returnTo: string | null): string {
+  const fallback = locale === 'en' ? '/en' : '/'
+  if (!returnTo) return fallback
+
+  try {
+    const baseUrl = new URL('https://locale.invalid')
+    const destinationUrl = new URL(returnTo, baseUrl)
+
+    if (
+      destinationUrl.origin !== baseUrl.origin ||
+      destinationUrl.pathname.startsWith('/api/locale')
+    ) {
+      return fallback
+    }
+
+    return `${destinationUrl.pathname}${destinationUrl.search}${destinationUrl.hash}`
+  } catch {
+    return fallback
+  }
+}
+
 export function getLanguageSwitchHref(
   pathname: string,
   translationMap: Record<string, string> = {}

@@ -1,11 +1,30 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  getLocalePreferenceHref,
+  getSafeLocaleReturnTo,
   getLanguageSwitchHref,
   hasLanguageEquivalent,
   localeFromPathname,
   preferredLocaleFromAcceptLanguage,
 } from './i18n'
+
+test('creates a server-backed locale preference link', () => {
+  assert.equal(
+    getLocalePreferenceHref('ko', '/projects/htp-ai-reflection'),
+    '/api/locale?locale=ko&returnTo=%2Fprojects%2Fhtp-ai-reflection'
+  )
+})
+
+test('rejects unsafe locale return destinations', () => {
+  assert.equal(
+    getSafeLocaleReturnTo('ko', '/research?view=all#sources'),
+    '/research?view=all#sources'
+  )
+  assert.equal(getSafeLocaleReturnTo('ko', '//example.com'), '/')
+  assert.equal(getSafeLocaleReturnTo('en', 'https://example.com'), '/en')
+  assert.equal(getSafeLocaleReturnTo('en', '/api/locale?locale=ko'), '/en')
+})
 
 test('selects the supported language with the highest quality value', () => {
   assert.equal(preferredLocaleFromAcceptLanguage('en-US;q=0.7, ko-KR;q=0.9'), 'ko')
