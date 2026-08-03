@@ -11,7 +11,7 @@ export default function PersonJsonLd({ locale = 'ko' }: { locale?: 'ko' | 'en' }
       '@type': 'Person',
       name: siteMetadata.author,
       url,
-      image: new URL(siteMetadata.siteLogo, siteMetadata.siteUrl).toString(),
+      image: new URL(siteMetadata.profileImage, siteMetadata.siteUrl).toString(),
       jobTitle: 'Software Engineer',
       sameAs: [siteMetadata.github, siteMetadata.linkedin],
       knowsAbout: [
