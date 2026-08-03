@@ -10,6 +10,7 @@ const siteMetadata = {
   siteUrl: 'https://www.seongroklee.com',
   siteRepo: 'https://github.com/Rok-cyber/my-blog',
   siteLogo: `${process.env.BASE_PATH || ''}/static/images/avatar-monogram.svg`,
+  profileImage: `${process.env.BASE_PATH || ''}/static/images/avatar.png`,
   socialBanner: `${process.env.BASE_PATH || ''}/og.jpg`,
   email: 'rokbnoc@gmail.com',
   github: 'https://github.com/Rok-cyber',
