@@ -27,7 +27,7 @@ export default function AuthorLayout({ children, content, locale = 'ko' }: Props
           </h1>
           <div className="mt-8 flex flex-wrap gap-3 print:hidden">
             <Link href={isEnglish ? '/en/resume' : '/resume'} className="button-primary">
-              {isEnglish ? 'View résumé' : '레쥬메 보기'} <span aria-hidden="true">→</span>
+              {isEnglish ? 'View résumé' : '이력서 보기'} <span aria-hidden="true">→</span>
             </Link>
             <Link href={`mailto:${email}`} className="button-secondary">
               {isEnglish ? 'Get in touch' : '연락하기'}

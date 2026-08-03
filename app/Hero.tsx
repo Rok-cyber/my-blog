@@ -11,30 +11,30 @@ export default function Hero({ locale = 'ko' }: { locale?: 'ko' | 'en' }) {
       <div>
         <p className="text-primary-700 dark:text-primary-400 mb-6 text-xs font-semibold tracking-[0.18em] uppercase">
           {isEnglish
-            ? 'Biweekly AI Outlook · Systems · Governance'
-            : 'AI Systems · Agents · Governance'}
+            ? 'Software Engineering · Applied AI · Production Systems'
+            : '소프트웨어 엔지니어링 · 응용 AI · 운영 시스템'}
         </p>
         <h1
           className={`font-display max-w-4xl text-[clamp(2.8rem,6.5vw,6rem)] leading-[1] tracking-[-0.055em] text-balance text-gray-950 dark:text-gray-50 ${
             isEnglish ? '' : 'break-keep'
           }`}
         >
-          {isEnglish ? 'Reading the AI shift,' : 'AI를 실제 시스템으로 만들고,'}
+          {isEnglish ? 'Building AI systems,' : 'AI를 실제 시스템으로 만들고,'}
           <span className="text-primary-600 dark:text-primary-400 block">
-            {isEnglish ? 'before it becomes obvious.' : '책임 있게 운영합니다.'}
+            {isEnglish ? 'then proving them in production.' : '책임 있게 운영합니다.'}
           </span>
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-8 text-gray-600 sm:text-xl dark:text-gray-400">
           {isEnglish
-            ? 'A biweekly field note on AI markets, emerging technology, agent systems, and the futures they may create—grounded in evidence, engineering, and governance.'
-            : 'AI 에이전트의 권한, 책임, 가치 검증을 연구하고 구현합니다. 소프트웨어는 이를 현실로 만드는 기반이며, 도시와 공공은 AI를 실제 세계에 적용하는 대표 영역입니다.'}
+            ? 'I build applied AI and production software, then write about evaluation, governance, reliability, and public futures through evidence from real systems.'
+            : '응용 AI와 운영 소프트웨어를 만들고, 실제 시스템에서 얻은 근거를 바탕으로 평가·거버넌스·신뢰성과 공공의 미래를 씁니다.'}
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Link href={isEnglish ? '/en/blog' : '/blog'} className="button-primary">
-            {isEnglish ? 'Read the outlook' : '글 읽기'} <span aria-hidden="true">→</span>
+          <Link href={isEnglish ? '/en/projects' : '/projects'} className="button-primary">
+            {isEnglish ? 'View projects' : '프로젝트 보기'} <span aria-hidden="true">→</span>
           </Link>
-          <Link href={isEnglish ? '/en/about' : '/projects'} className="button-secondary">
-            {isEnglish ? 'About this edition' : '프로젝트 보기'}
+          <Link href={isEnglish ? '/en/blog' : '/blog'} className="button-secondary">
+            {isEnglish ? 'Read the writing' : '글 읽기'}
           </Link>
         </div>
       </div>
@@ -43,24 +43,24 @@ export default function Hero({ locale = 'ko' }: { locale?: 'ko' | 'en' }) {
         <div className="bg-accent-500 absolute right-10 bottom-0 h-20 w-20 rounded-t-full opacity-80" />
         <div className="relative">
           <p className="text-primary-400 text-xs font-semibold tracking-[0.18em] uppercase">
-            {isEnglish ? 'Editorial lens' : 'Working notes'}
+            {isEnglish ? 'Working model' : '작업의 기준'}
           </p>
           <h2 className="font-display mt-12 max-w-xs text-4xl leading-[1.08] tracking-[-0.04em]">
             {isEnglish
               ? 'Signals first. Systems second. Futures with accountability.'
-              : 'AI를 중심에 두고, 구현과 적용으로 확장합니다.'}
+              : '기능을 넘어서, 검증과 운영까지 설계합니다.'}
           </h2>
           <div className="mt-12 divide-y divide-gray-800 border-y border-gray-800">
             {(isEnglish
               ? [
-                  ['01', 'Market signals', 'Capital · adoption · competition'],
-                  ['02', 'Technology shifts', 'Models · agents · infrastructure'],
-                  ['03', 'Future scenarios', 'Work · policy · public life'],
+                  ['01', 'Build', 'Products · backend · automation'],
+                  ['02', 'Verify', 'Evaluation · testing · observability'],
+                  ['03', 'Govern', 'Authority · safety · accountability'],
                 ]
               : [
-                  ['01', 'AI systems', '에이전트 · 거버넌스 · 가치'],
-                  ['02', 'Software layer', '설계 · 구현 · 운영'],
-                  ['03', 'Applied futures', '도시 · 공공 · 정책'],
+                  ['01', '구축', '제품 · 백엔드 · 자동화'],
+                  ['02', '검증', '평가 · 테스트 · 관찰 가능성'],
+                  ['03', '운영', '권한 · 안전 · 책임'],
                 ]
             ).map(([number, title, description]) => (
               <div key={number} className="grid grid-cols-[2.5rem_1fr] gap-3 py-4">

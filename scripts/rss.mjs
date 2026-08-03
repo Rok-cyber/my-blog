@@ -1,4 +1,4 @@
-import { writeFileSync, mkdirSync } from 'fs'
+import { writeFileSync, mkdirSync, rmSync } from 'fs'
 import path from 'path'
 import { slug } from 'github-slugger'
 import { escape } from 'pliny/utils/htmlEscaper.js'
@@ -17,7 +17,6 @@ const generateRssItem = (config, post) => `
     <link>${config.siteUrl}/${post.path}</link>
     ${post.summary && `<description>${escape(post.summary)}</description>`}
     <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-    <author>${config.email} (${config.author})</author>
     ${post.tags && post.tags.map((tag) => `<category>${escape(tag)}</category>`).join('')}
   </item>
 `
@@ -29,8 +28,6 @@ const generateRss = ({ config, posts, page, language, description, blogPath }) =
       <link>${config.siteUrl}/${blogPath}</link>
       <description>${escape(description)}</description>
       <language>${language}</language>
-      <managingEditor>${config.email} (${config.author})</managingEditor>
-      <webMaster>${config.email} (${config.author})</webMaster>
       <lastBuildDate>${new Date(posts[0]?.date || Date.now()).toUTCString()}</lastBuildDate>
       <atom:link href="${config.siteUrl}/${page}" rel="self" type="application/rss+xml"/>
       ${posts.map((post) => generateRssItem(config, post)).join('')}
@@ -70,7 +67,10 @@ const rss = () => {
   const koreanPosts = publishedPosts.filter((post) => post.language !== 'en')
   const englishPosts = publishedPosts.filter((post) => post.language === 'en')
   const englishDescription =
-    'A biweekly outlook on AI markets, emerging technology, agent systems, governance, and future scenarios.'
+    'Selected field notes on applied AI, production software, governance, and public futures.'
+
+  rmSync(path.join(outputFolder, 'tags'), { recursive: true, force: true })
+  rmSync(path.join(outputFolder, 'en/tags'), { recursive: true, force: true })
 
   writeRss({
     posts: koreanPosts,

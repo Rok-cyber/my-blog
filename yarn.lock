@@ -10706,13 +10706,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"reading-time@npm:1.5.0":
-  version: 1.5.0
-  resolution: "reading-time@npm:1.5.0"
-  checksum: e27bc5a70ba0f4ac337896b18531b914d38f4bee67cbad48029d0c11dd0a7a847b2a6bba895ab7ce2ad3e7ecb86912bdc477d8fa2d48405a3deda964be54d09b
-  languageName: node
-  linkType: hard
-
 "recma-build-jsx@npm:^1.0.0":
   version: 1.0.0
   resolution: "recma-build-jsx@npm:1.0.0"
@@ -11669,7 +11662,6 @@ __metadata:
     prettier-plugin-tailwindcss: ^0.6.11
     react: 18.3.1
     react-dom: 18.3.1
-    reading-time: 1.5.0
     rehype-autolink-headings: ^7.1.0
     rehype-citation: ^2.3.0
     rehype-katex: ^7.0.0

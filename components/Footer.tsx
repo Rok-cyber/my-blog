@@ -33,8 +33,11 @@ export default function Footer({ locale }: { locale: SiteLocale }) {
             <Link href={isEnglish ? '/en/projects' : '/projects'}>
               {isEnglish ? 'Projects' : '프로젝트'}
             </Link>
+            <Link href={isEnglish ? '/en/research' : '/research'}>
+              {isEnglish ? 'Research' : '리서치'}
+            </Link>
             <Link href={isEnglish ? '/en/resume' : '/resume'}>
-              {isEnglish ? 'Résumé' : '레쥬메'}
+              {isEnglish ? 'Résumé' : '이력서'}
             </Link>
             <Link href={isEnglish ? '/en/about' : '/about'}>{isEnglish ? 'About' : '소개'}</Link>
           </div>

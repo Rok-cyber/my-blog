@@ -36,18 +36,18 @@ type ResumeData = {
 
 export const resumeContact = {
   email: 'rokbnoc@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/ethan-lee-16063b257/',
+  linkedin: 'https://www.linkedin.com/in/seongrok-lee-16063b257/',
   github: 'https://github.com/Rok-cyber',
 }
 
 export const resumeData: Record<ResumeLocale, ResumeData> = {
   ko: {
-    eyebrow: 'Resume · AI / Software Engineering',
+    eyebrow: '이력서 · AI / Software Engineering',
     headline: 'AI 시스템을 구축하고, 실제 운영에서 검증합니다.',
     summary:
       '의료영상 원격 모니터링부터 멀티모달 AI 리포트까지, 백엔드·데이터·자동화·품질을 연결해 실제 사용되는 시스템을 만듭니다.',
     location: 'Atlanta, Georgia',
-    currentRole: 'Junior Software Engineer · Digit Systems',
+    currentRole: 'Software Engineer · Digit Systems',
     educationSummary: 'Columbia University · M.S. in Artificial Intelligence',
     actions: {
       email: '이메일',
@@ -152,7 +152,7 @@ export const resumeData: Record<ResumeLocale, ResumeData> = {
     summary:
       'I connect backend engineering, data, automation, and software quality to build systems used in medical imaging operations and multimodal AI products.',
     location: 'Atlanta, Georgia',
-    currentRole: 'Junior Software Engineer · Digit Systems',
+    currentRole: 'Software Engineer · Digit Systems',
     educationSummary: 'Columbia University · M.S. in Artificial Intelligence',
     actions: {
       email: 'Email',

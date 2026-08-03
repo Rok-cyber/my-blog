@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next'
 import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
 import { isEnglishPost } from '@/lib/i18n'
+import tagData from '@/app/generated/tag-data-ko.json'
+import englishTagData from '@/app/generated/tag-data-en.json'
 
 export const dynamic = 'force-static'
 
@@ -42,6 +44,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['', 'en'],
     ['blog', 'en/blog'],
     ['projects', 'en/projects'],
+    ['projects/htp-ai-reflection', 'en/projects/htp-ai-reflection'],
+    ['projects/production-deployment', 'en/projects/production-deployment'],
+    ['research', 'en/research'],
     ['tags', 'en/tags'],
     ['about', 'en/about'],
     ['resume', 'en/resume'],
@@ -58,5 +63,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ]
   })
 
-  return [...routes, ...blogRoutes]
+  const tagRoutes = [
+    ...Object.keys(tagData).map((tag) => ({ url: `${siteUrl}/tags/${tag}` })),
+    ...Object.keys(englishTagData).map((tag) => ({ url: `${siteUrl}/en/tags/${tag}` })),
+  ]
+
+  return [...routes, ...tagRoutes, ...blogRoutes]
 }

@@ -4,17 +4,17 @@ import siteMetadata from '@/data/siteMetadata'
 import SiteLayout from '@/app/site-layout'
 
 const description =
-  'A biweekly outlook on AI markets, emerging technology, agent systems, governance, and future scenarios.'
+  'Projects and selected field notes on applied AI, production software, governance, and public futures.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
-    default: 'AI Outlook | Seongrok Lee',
+    default: 'Seongrok Lee · Software Engineer',
     template: `%s | ${siteMetadata.title}`,
   },
   description,
   openGraph: {
-    title: 'AI Outlook | Seongrok Lee',
+    title: 'Seongrok Lee · Software Engineer',
     description,
     url: '/en',
     siteName: siteMetadata.title,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: 'AI Outlook | Seongrok Lee',
+    title: 'Seongrok Lee · Software Engineer',
     description,
     card: 'summary_large_image',
     images: [siteMetadata.socialBanner],

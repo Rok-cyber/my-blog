@@ -1,6 +1,6 @@
 import { defineDocumentType, ComputedFields, makeSource } from 'contentlayer2/source-files'
 import { writeFileSync } from 'fs'
-import readingTime from 'reading-time'
+import { calculateReadingTime } from './lib/readingTime'
 import { slug } from 'github-slugger'
 import path from 'path'
 import { fromHtmlIsomorphic } from 'hast-util-from-html-isomorphic'
@@ -44,7 +44,16 @@ const icon = fromHtmlIsomorphic(
 )
 
 const computedFields: ComputedFields = {
-  readingTime: { type: 'json', resolve: (doc) => readingTime(doc.body.raw) },
+  readingTime: {
+    type: 'json',
+    resolve: (doc) =>
+      calculateReadingTime(
+        doc.body.raw,
+        ('language' in doc && doc.language === 'en') || doc._raw.flattenedPath.endsWith('-en')
+          ? 'en'
+          : 'ko'
+      ),
+  },
   slug: {
     type: 'string',
     resolve: (doc) => {
@@ -187,6 +196,11 @@ export const Blog = defineDocumentType(() => ({
           doc.language === 'en'
             ? `${siteMetadata.siteUrl}/en/blog/${doc._raw.flattenedPath.replace(/^blog\/en\//, '')}`
             : `${siteMetadata.siteUrl}/${doc._raw.flattenedPath}`,
+        author: {
+          '@type': 'Person',
+          name: siteMetadata.author,
+          url: `${siteMetadata.siteUrl}/about`,
+        },
       }),
     },
   },
