@@ -9,9 +9,9 @@ import ThemeSwitch from './ThemeSwitch'
 import SearchButton from './SearchButton'
 import { usePathname } from 'next/navigation'
 import {
+  getLocalePreferenceHref,
   getLanguageSwitchHref,
   hasLanguageEquivalent,
-  LOCALE_COOKIE_NAME,
   localeFromPathname,
 } from '@/lib/i18n'
 import translationData from '@/app/generated/translation-data.json'
@@ -22,13 +22,8 @@ const Header = () => {
   const isEnglish = locale === 'en'
   const navLinks = isEnglish ? englishHeaderNavLinks : headerNavLinks
   const languageHref = getLanguageSwitchHref(pathname, translationData as Record<string, string>)
+  const localePreferenceHref = getLocalePreferenceHref(isEnglish ? 'ko' : 'en', languageHref)
   const hasEquivalent = hasLanguageEquivalent(pathname, translationData as Record<string, string>)
-
-  const saveLanguagePreference = () => {
-    const selectedLocale = isEnglish ? 'ko' : 'en'
-    const secure = window.location.protocol === 'https:' ? '; Secure' : ''
-    document.cookie = `${LOCALE_COOKIE_NAME}=${selectedLocale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`
-  }
 
   let headerClass =
     'w-full border-b border-gray-200/80 bg-gray-50/95 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/92'
@@ -70,8 +65,8 @@ const Header = () => {
                 ))}
             </nav>
             <span className="mx-1 hidden h-5 w-px bg-gray-200 md:block dark:bg-gray-800" />
-            <Link
-              href={languageHref}
+            <a
+              href={localePreferenceHref}
               hrefLang={isEnglish ? 'ko' : 'en'}
               className="hover:border-primary-400 hover:text-primary-700 dark:hover:text-primary-300 hidden min-h-9 items-center rounded-full border border-gray-300 px-3 text-xs font-semibold transition-colors sm:inline-flex dark:border-gray-700"
               aria-label={
@@ -83,18 +78,16 @@ const Header = () => {
                     ? '한국어 사이트로 이동'
                     : 'Go to English site'
               }
-              onClick={saveLanguagePreference}
             >
               {isEnglish ? '한국어' : 'EN'}
-            </Link>
+            </a>
             <SearchButton locale={locale} />
             <ThemeSwitch locale={locale} />
             <MobileNav
               links={navLinks}
-              languageHref={languageHref}
+              languageHref={localePreferenceHref}
               isEnglish={isEnglish}
               hasLanguageEquivalent={hasEquivalent}
-              onLanguageSwitch={saveLanguagePreference}
             />
           </div>
         </div>

@@ -10,16 +10,9 @@ interface MobileNavProps {
   languageHref: string
   isEnglish: boolean
   hasLanguageEquivalent: boolean
-  onLanguageSwitch: () => void
 }
 
-const MobileNav = ({
-  links,
-  languageHref,
-  isEnglish,
-  hasLanguageEquivalent,
-  onLanguageSwitch,
-}: MobileNavProps) => {
+const MobileNav = ({ links, languageHref, isEnglish, hasLanguageEquivalent }: MobileNavProps) => {
   const [navShow, setNavShow] = useState(false)
   const navRef = useRef<HTMLElement | null>(null)
 
@@ -37,7 +30,6 @@ const MobileNav = ({
   }
 
   const onLanguageClick = () => {
-    onLanguageSwitch()
     onToggleNav()
   }
 
@@ -100,7 +92,7 @@ const MobileNav = ({
                     {link.title}
                   </Link>
                 ))}
-                <Link
+                <a
                   href={languageHref}
                   hrefLang={isEnglish ? 'ko' : 'en'}
                   className="border-primary-300 text-primary-700 dark:border-primary-800 dark:text-primary-300 mt-8 rounded-full border px-4 py-2 text-sm font-semibold"
@@ -113,7 +105,7 @@ const MobileNav = ({
                     : isEnglish
                       ? '한국어 사이트'
                       : 'English site'}
-                </Link>
+                </a>
               </nav>
 
               <button
