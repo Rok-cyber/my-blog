@@ -3000,12 +3000,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/bundle-analyzer@npm:15.5.21":
-  version: 15.5.21
-  resolution: "@next/bundle-analyzer@npm:15.5.21"
+"@next/bundle-analyzer@npm:16.2.12":
+  version: 16.2.12
+  resolution: "@next/bundle-analyzer@npm:16.2.12"
   dependencies:
     webpack-bundle-analyzer: 4.10.1
-  checksum: 89fb60ad0e7956bcfdc5fe91b4af4038ba70c4c1727bda00ff5a4b2630a80d5bbed84dc994fb5f153920abc6a6d4b2119267c6f358d442929abf72dca5caa20e
+  checksum: d77b069d4f0d2ce6babefbc7cc05587b1a268214d6761c067e7c17e7ed3a7a9f1e693b8a389ccaee6427c7398653ab80ad62e489b6b592281f40cb7e0a1b262d
   languageName: node
   linkType: hard
 
@@ -11499,7 +11499,7 @@ __metadata:
     "@eslint/eslintrc": ^3.2.0
     "@eslint/js": ^9.16.0
     "@headlessui/react": 2.2.0
-    "@next/bundle-analyzer": 15.5.21
+    "@next/bundle-analyzer": 16.2.12
     "@svgr/webpack": ^8.0.1
     "@tailwindcss/forms": ^0.5.9
     "@tailwindcss/postcss": ^4.0.5
