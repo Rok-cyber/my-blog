@@ -9,9 +9,10 @@ interface MobileNavProps {
   links: { href: string; title: string }[]
   languageHref: string
   isEnglish: boolean
+  onLanguageSwitch: () => void
 }
 
-const MobileNav = ({ links, languageHref, isEnglish }: MobileNavProps) => {
+const MobileNav = ({ links, languageHref, isEnglish, onLanguageSwitch }: MobileNavProps) => {
   const [navShow, setNavShow] = useState(false)
   const navRef = useRef(null)
 
@@ -25,6 +26,11 @@ const MobileNav = ({ links, languageHref, isEnglish }: MobileNavProps) => {
       }
       return !status
     })
+  }
+
+  const onLanguageClick = () => {
+    onLanguageSwitch()
+    onToggleNav()
   }
 
   useEffect(() => {
@@ -88,7 +94,7 @@ const MobileNav = ({ links, languageHref, isEnglish }: MobileNavProps) => {
                   href={languageHref}
                   hrefLang={isEnglish ? 'ko' : 'en'}
                   className="border-primary-300 text-primary-700 dark:border-primary-800 dark:text-primary-300 mt-8 rounded-full border px-4 py-2 text-sm font-semibold"
-                  onClick={onToggleNav}
+                  onClick={onLanguageClick}
                 >
                   {isEnglish ? '한국어로 보기' : 'View in English'}
                 </Link>
