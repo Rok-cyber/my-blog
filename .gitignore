@@ -27,6 +27,8 @@ public/sitemap.xml
 
 # search
 /public/search.json
+/public/search-ko.json
+/public/search-en.json
 
 # misc
 .DS_Store
@@ -45,3 +47,6 @@ yarn-error.log*
 
 # Contentlayer
 .contentlayer
+
+# TypeScript
+*.tsbuildinfo

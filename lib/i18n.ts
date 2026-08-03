@@ -2,6 +2,22 @@ export type SiteLocale = 'ko' | 'en'
 
 export const LOCALE_COOKIE_NAME = 'site-locale'
 
+const LOCALE_ROUTE_PAIRS = [
+  ['/', '/en'],
+  ['/blog', '/en/blog'],
+  ['/tags', '/en/tags'],
+  ['/projects', '/en/projects'],
+  ['/resume', '/en/resume'],
+  ['/about', '/en/about'],
+] as const
+
+const localeRouteMap = Object.fromEntries(
+  LOCALE_ROUTE_PAIRS.flatMap(([koreanPath, englishPath]) => [
+    [koreanPath, englishPath],
+    [englishPath, koreanPath],
+  ])
+) as Record<string, string>
+
 export function preferredLocaleFromAcceptLanguage(
   acceptLanguage: string | null
 ): SiteLocale | null {
@@ -46,27 +62,24 @@ export function getLanguageSwitchHref(
 ): string {
   if (translationMap[pathname]) return translationMap[pathname]
 
+  if (localeRouteMap[pathname]) return localeRouteMap[pathname]
+
   if (localeFromPathname(pathname) === 'en') {
-    if (pathname === '/en') return '/'
-    if (pathname === '/en/blog') return '/blog'
     if (pathname.startsWith('/en/blog/')) return '/blog'
-    if (pathname === '/en/tags') return '/tags'
     if (pathname.startsWith('/en/tags/')) return '/tags'
-    if (pathname === '/en/projects') return '/projects'
-    if (pathname === '/en/resume') return '/resume'
-    if (pathname === '/en/about') return '/about'
     return '/'
   }
 
-  if (pathname === '/') return '/en'
-  if (pathname === '/blog') return '/en/blog'
   if (pathname.startsWith('/blog/')) return '/en/blog'
-  if (pathname === '/tags') return '/en/tags'
   if (pathname.startsWith('/tags/')) return '/en/tags'
-  if (pathname === '/projects') return '/en/projects'
-  if (pathname === '/resume') return '/en/resume'
-  if (pathname === '/about') return '/en/about'
   return '/en'
+}
+
+export function hasLanguageEquivalent(
+  pathname: string,
+  translationMap: Record<string, string> = {}
+): boolean {
+  return Boolean(translationMap[pathname] || localeRouteMap[pathname])
 }
 
 export function isEnglishPost(post: { language?: string }): boolean {

@@ -7,8 +7,8 @@ import type { Blog } from 'contentlayer/generated'
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
 import { formatDate } from '@/lib/formatDate'
-import tagData from 'app/tag-data.json'
-import englishTagData from 'app/en/tag-data.json'
+import tagData from '@/app/generated/tag-data-ko.json'
+import englishTagData from '@/app/generated/tag-data-en.json'
 import type { SiteLocale } from '@/lib/i18n'
 
 interface PaginationProps {
@@ -103,7 +103,7 @@ export default function ListLayoutWithTags({
               href={isEnglish ? '/en/blog' : '/blog'}
               className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors lg:rounded-md ${
                 pathname.startsWith(isEnglish ? '/en/blog' : '/blog')
-                  ? 'bg-primary-500 text-white'
+                  ? 'bg-primary-700 text-white'
                   : 'text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-900'
               }`}
             >
@@ -118,7 +118,7 @@ export default function ListLayoutWithTags({
                   href={`${isEnglish ? '/en' : ''}/tags/${slug(tag)}`}
                   className={`shrink-0 rounded-full px-3 py-1.5 text-sm transition-colors lg:rounded-md ${
                     isActive
-                      ? 'bg-primary-500 font-medium text-white'
+                      ? 'bg-primary-700 font-medium text-white'
                       : 'text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-900'
                   }`}
                 >

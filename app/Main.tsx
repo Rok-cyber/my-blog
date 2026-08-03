@@ -120,6 +120,7 @@ export default function Home({
           <article className="grid overflow-hidden rounded-2xl bg-gray-100 lg:grid-cols-[1.05fr_0.95fr] dark:bg-gray-900">
             <Link
               href={getPostHref(featured)}
+              aria-label={featured.title}
               className="relative min-h-72 overflow-hidden lg:min-h-[460px]"
             >
               <Image

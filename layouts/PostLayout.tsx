@@ -29,7 +29,13 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
       <article lang={isEnglish ? 'en' : 'ko'} className="py-14 sm:py-20">
         <header className="mx-auto max-w-5xl text-center">
           <p className="eyebrow">{isEnglish ? 'AI outlook' : 'Field note'}</p>
-          <h1 className="font-display mt-5 text-[clamp(2.7rem,6vw,5.8rem)] leading-[1.02] tracking-[-0.06em] text-gray-950 dark:text-gray-50">
+          <h1
+            className={`font-display mt-5 leading-[1.04] tracking-[-0.055em] text-balance text-gray-950 dark:text-gray-50 ${
+              isEnglish
+                ? 'text-[clamp(2.7rem,5.6vw,5.4rem)]'
+                : 'text-[clamp(2.5rem,5.2vw,5rem)] break-keep'
+            }`}
+          >
             {title}
           </h1>
           {summary && (

@@ -3,11 +3,10 @@
 import Link from './Link'
 import siteMetadata from '@/data/siteMetadata'
 import SocialIcon from '@/components/social-icons'
-import { usePathname } from 'next/navigation'
-import { localeFromPathname } from '@/lib/i18n'
+import type { SiteLocale } from '@/lib/i18n'
 
-export default function Footer() {
-  const isEnglish = localeFromPathname(usePathname()) === 'en'
+export default function Footer({ locale }: { locale: SiteLocale }) {
+  const isEnglish = locale === 'en'
 
   return (
     <footer className="site-footer mt-24 bg-gray-950 text-gray-100">

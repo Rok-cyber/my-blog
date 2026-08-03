@@ -3,8 +3,8 @@ import path from 'path'
 import { slug } from 'github-slugger'
 import { escape } from 'pliny/utils/htmlEscaper.js'
 import siteMetadata from '../data/siteMetadata.js'
-import tagData from '../app/tag-data.json' with { type: 'json' }
-import englishTagData from '../app/en/tag-data.json' with { type: 'json' }
+import tagData from '../app/generated/tag-data-ko.json' with { type: 'json' }
+import englishTagData from '../app/generated/tag-data-en.json' with { type: 'json' }
 import { allBlogs } from '../.contentlayer/generated/index.mjs'
 import { sortPosts } from 'pliny/utils/contentlayer.js'
 

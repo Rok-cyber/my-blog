@@ -6,15 +6,19 @@ export default function Hero({ locale = 'ko' }: { locale?: 'ko' | 'en' }) {
   return (
     <section
       lang={isEnglish ? 'en' : 'ko'}
-      className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.35fr_0.85fr] lg:items-center lg:gap-16 lg:py-28"
+      className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.35fr_0.85fr] lg:items-center lg:gap-16 lg:py-20"
     >
       <div>
-        <p className="text-primary-600 dark:text-primary-400 mb-6 text-xs font-semibold tracking-[0.18em] uppercase">
+        <p className="text-primary-700 dark:text-primary-400 mb-6 text-xs font-semibold tracking-[0.18em] uppercase">
           {isEnglish
             ? 'Biweekly AI Outlook · Systems · Governance'
             : 'AI Systems · Agents · Governance'}
         </p>
-        <h1 className="font-display max-w-4xl text-[clamp(2.9rem,7vw,6.4rem)] leading-[0.98] tracking-[-0.06em] text-gray-950 dark:text-gray-50">
+        <h1
+          className={`font-display max-w-4xl text-[clamp(2.8rem,6.5vw,6rem)] leading-[1] tracking-[-0.055em] text-balance text-gray-950 dark:text-gray-50 ${
+            isEnglish ? '' : 'break-keep'
+          }`}
+        >
           {isEnglish ? 'Reading the AI shift,' : 'AI를 실제 시스템으로 만들고,'}
           <span className="text-primary-600 dark:text-primary-400 block">
             {isEnglish ? 'before it becomes obvious.' : '책임 있게 운영합니다.'}
