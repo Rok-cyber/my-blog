@@ -7,12 +7,20 @@ updates:
       day: monday
       time: '09:00'
       timezone: America/New_York
-    open-pull-requests-limit: 5
+    # Keep automated security fixes, but avoid routine version-update PR noise.
+    open-pull-requests-limit: 0
     groups:
-      development-dependencies:
-        dependency-type: development
-      production-patches:
-        dependency-type: production
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - '*'
+    ignore:
+      # Contentlayer 0.5.8 is tied to OpenTelemetry 1.x. Allow 1.x security
+      # patches, but defer the incompatible 2.x migration until Contentlayer
+      # is replaced or upgraded.
+      - dependency-name: '@opentelemetry/core'
         update-types:
-          - patch
-          - minor
+          - version-update:semver-major
+      - dependency-name: '@opentelemetry/propagator-jaeger'
+        update-types:
+          - version-update:semver-major
