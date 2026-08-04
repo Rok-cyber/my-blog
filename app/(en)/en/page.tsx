@@ -3,7 +3,7 @@ import { allBlogs } from 'contentlayer/generated'
 import Main from '@/app/Main'
 import Hero from '@/app/Hero'
 import { genPageMetadata } from '@/app/seo'
-import { isEnglishPost } from '@/lib/i18n'
+import { isEnglishPost, isWritingPost } from '@/lib/i18n'
 
 export const metadata = genPageMetadata({
   title: 'Software Engineer · Applied AI & Production Systems',
@@ -18,7 +18,7 @@ export const metadata = genPageMetadata({
 
 export default async function EnglishHomePage() {
   const posts = allCoreContent(
-    sortPosts(allBlogs.filter((post) => isEnglishPost(post) && !post.draft))
+    sortPosts(allBlogs.filter((post) => isEnglishPost(post) && isWritingPost(post) && !post.draft))
   )
 
   return (

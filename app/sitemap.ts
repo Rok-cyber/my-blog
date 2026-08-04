@@ -68,5 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.keys(englishTagData).map((tag) => ({ url: `${siteUrl}/en/tags/${tag}` })),
   ]
 
-  return [...routes, ...tagRoutes, ...blogRoutes]
+  const standaloneRoutes = [{ url: `${siteUrl}/learning` }]
+
+  return [...routes, ...standaloneRoutes, ...tagRoutes, ...blogRoutes]
 }

@@ -165,6 +165,7 @@ export const Blog = defineDocumentType(() => ({
     title: { type: 'string', required: true },
     date: { type: 'date', required: true },
     language: { type: 'string', default: 'ko' },
+    section: { type: 'string', default: 'writing' },
     translationKey: { type: 'string' },
     tags: { type: 'list', of: { type: 'string' }, default: [] },
     lastmod: { type: 'date' },
