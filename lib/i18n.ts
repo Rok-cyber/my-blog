@@ -119,6 +119,10 @@ export function isKoreanPost(post: { language?: string }): boolean {
   return !isEnglishPost(post)
 }
 
+export function isWritingPost(post: { section?: string }): boolean {
+  return (post.section || 'writing') === 'writing'
+}
+
 export function getPostHref(post: { path: string }): string {
   return `/${post.path}`
 }

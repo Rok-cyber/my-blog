@@ -10,15 +10,15 @@ const researchData: ResearchProject[] = [
   {
     title: 'UNDERGROUND DAEGU',
     description:
-      '대구 원도심의 역사·시장·골목과 기존 지하공간을 하나의 시간도시 경험으로 연결하는 장기 도시 콘셉트 연구입니다.',
+      '대구 원도심과 기존 지하공간을 연결할 수 있는지 검증하기 위해 필요한 조사·시범사업·중단 기준을 정리한 개인 도시전략 초안입니다.',
     href: '/blog/underground-daegu',
     imgSrc: '/static/images/d1_1.webp',
     status: 'Urban concept · Korean',
   },
   {
-    title: '달성고분 리서치 아카이브',
+    title: '대구 달성고분군은 무엇이었나',
     description:
-      '도심에서 지상 흔적이 사라진 고분군의 기록을 추적하고, 조사·보존·도시계획이 만나는 지점을 검토합니다.',
+      '공개 조사자료를 바탕으로 달성고분군의 범위와 성격, 현재 자료만으로 말할 수 있는 한계를 정리한 연구 노트입니다.',
     href: '/blog/dalseong-part1',
     imgSrc: '/static/images/d1_11.webp',
     status: 'Heritage research · Korean',

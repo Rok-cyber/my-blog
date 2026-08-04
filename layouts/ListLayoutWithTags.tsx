@@ -20,9 +20,11 @@ interface PaginationProps {
 interface ListLayoutProps {
   posts: CoreContent<Blog>[]
   title: string
+  description?: string
   initialDisplayPosts?: CoreContent<Blog>[]
   pagination?: PaginationProps
   locale?: SiteLocale
+  restrictTopicsToPosts?: boolean
 }
 
 function Pagination({ totalPages, currentPage, locale = 'ko' }: PaginationProps) {
@@ -68,13 +70,22 @@ function Pagination({ totalPages, currentPage, locale = 'ko' }: PaginationProps)
 export default function ListLayoutWithTags({
   posts,
   title,
+  description,
   initialDisplayPosts = [],
   pagination,
   locale = 'ko',
+  restrictTopicsToPosts = false,
 }: ListLayoutProps) {
   const pathname = usePathname()
   const isEnglish = locale === 'en'
-  const tagCounts = (isEnglish ? englishTagData : tagData) as Record<string, number>
+  const localeTagCounts = (isEnglish ? englishTagData : tagData) as Record<string, number>
+  const scopedTagCounts = posts.reduce<Record<string, number>>((counts, post) => {
+    post.tags?.forEach((tag) => {
+      counts[tag] = (counts[tag] || 0) + 1
+    })
+    return counts
+  }, {})
+  const tagCounts = restrictTopicsToPosts ? scopedTagCounts : localeTagCounts
   const sortedTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a])
   const activeTag = decodeURIComponent(pathname.split('/tags/')[1]?.split('/')[0] || '')
   const displayPosts = initialDisplayPosts.length > 0 ? initialDisplayPosts : posts
@@ -87,9 +98,10 @@ export default function ListLayoutWithTags({
           {title}
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-400">
-          {isEnglish
-            ? 'Selected field notes on applied AI, production software, governance, and the futures these systems may create.'
-            : 'AI 시스템과 거버넌스를 중심으로, 구현을 위한 소프트웨어와 도시·공공 영역의 적용을 기록합니다.'}
+          {description ||
+            (isEnglish
+              ? 'Selected field notes on applied AI, production software, governance, and the futures these systems may create.'
+              : 'AI 시스템과 거버넌스를 중심으로, 구현을 위한 소프트웨어와 도시·공공 영역의 적용을 기록합니다.')}
         </p>
       </header>
 
