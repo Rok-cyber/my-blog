@@ -5,10 +5,12 @@ import Image from './Image'
 import Figure from './Figure'
 import CustomLink from './Link'
 import TableWrapper from './TableWrapper'
+import YouTubeVideo from './YouTubeVideo'
 
 export const components: MDXComponents = {
   Image,
   Figure,
+  YouTubeVideo,
   TOCInline,
   a: CustomLink,
   pre: Pre as NonNullable<MDXComponents['pre']>,

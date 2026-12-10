@@ -14,7 +14,7 @@ const ContentSecurityPolicy = `
   media-src 'self' https://*.s3.amazonaws.com;
   connect-src 'self' https://giscus.app https://analytics.umami.is https://cloud.umami.is https://api-gateway.umami.dev https://us.umami.is;
   font-src 'self' data:;
-  frame-src https://giscus.app;
+  frame-src https://giscus.app https://www.youtube-nocookie.com/embed/;
   worker-src 'self' blob:;
   object-src 'none';
   base-uri 'self';
