@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+ <defs>
+  <linearGradient id="back" x2="1" y2="1"><stop stop-color="#ffe3ac"/><stop offset=".65" stop-color="#ff9854"/><stop offset="1" stop-color="#fa6338"/></linearGradient>
+  <radialGradient id="ball" cx=".28" cy=".23" r=".82"><stop stop-color="#fff"/><stop offset=".57" stop-color="#fff6e3"/><stop offset=".87" stop-color="#e8be9f"/><stop offset="1" stop-color="#ffdfbf"/></radialGradient>
+  <linearGradient id="flare"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffffd9"/></linearGradient>
+  <pattern id="spots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#7f4e41" opacity=".18"/></pattern>
+  <filter id="shade" x="-.4" y="-.4" width="2" height="2"><feDropShadow dx="12" dy="24" stdDeviation="19" flood-color="#bd2d09" flood-opacity=".48"/></filter>
+  <g id="seam" fill="none">
+   <path d="M-69-100C-13-61-13 61-69 100" stroke="#c57252" stroke-width="3"/>
+   <path d="m-71-93 13 2-1-10m-2 19 13 2 1-10m-6 19 12 2 3-11m-9 21 12 2 4-11m-12 21 12 3 4-10m-13 20 12 3 5-10m-15 20 12 4 6-10M-37-8l12 4 7-9m-19 18 12 4 7-8m-20 17 11 5 8-8m-21 16 11 6 8-8m-22 15 10 6 9-7m-23 13 9 7 10-6m-25 11 9 8 10-6m-27 10 8 8 11-4m-29 8 7 9 11-4" stroke="#dc412f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+ </defs>
+ <path fill="url(#back)" d="M0 0h640v400H0z"/>
+ <g transform="rotate(-24 320 200)" fill="none">
+  <g stroke="#fff5d8" stroke-width="1.5" opacity=".6"><ellipse cx="287" cy="204" rx="441" ry="101"/><ellipse cx="287" cy="204" rx="488" ry="155"/><ellipse cx="287" cy="204" rx="516" ry="173"/><path d="M0 38h339M212 370h500M-33 294h440m76-213h119"/></g>
+  <g fill="url(#flare)"><path d="M-12 136h362v30zM-40 180h390v24zM-34 262l380-26v51z"/><rect y="100" width="364" height="9"/><rect y="211" width="364" height="9"/><rect x="50" y="317" width="330" height="7"/></g>
+  <g stroke="white" stroke-width="3"><path d="M130 123h40M43 234h112M496 304h40M507 126h104M134 344h42"/></g>
+ </g>
+ <g transform="translate(366,188) rotate(31)" filter="url(#shade)">
+  <circle r="124" fill="url(#ball)"/><circle r="123" fill="url(#spots)"/>
+  <use href="#seam"/><use href="#seam" transform="rotate(180)"/>
+ </g>
+ <path fill="#fff9dd" d="M513 205q3 22 22 23-19 3-22 24-3-21-24-24 20-1 24-23M198 99q2 15 15 16-13 2-15 16-1-14-15-16 14-1 15-16"/>
+</svg>

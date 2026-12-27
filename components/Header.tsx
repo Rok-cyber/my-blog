@@ -38,16 +38,17 @@ const Header = () => {
           <Link
             href={isEnglish ? '/en' : '/'}
             aria-label={siteMetadata.headerTitle}
-            className="group flex items-center gap-3"
+            className="group flex items-center gap-2"
           >
-            <span className="bg-primary-700 group-hover:bg-primary-800 flex h-9 w-9 items-center justify-center rounded-lg text-sm font-semibold text-white transition-colors">
-              SL
-            </span>
-            <span className="font-display text-xl tracking-[-0.03em] text-gray-950 dark:text-gray-50">
-              Seongrok Lee
-            </span>
+            <svg className="mark" viewBox="0 0 36 36" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M13 2h22l-6 8H15l-3 4h10a8 8 0 0 1 6.4 12.8L23 34H1l6-8h14l3-4H14A8 8 0 0 1 7.6 9.2Z"
+              />
+            </svg>
+            <span className="logotype">Seongrok Lee</span>
           </Link>
-          <div className="flex items-center gap-2 leading-5 sm:gap-3">
+          <div className="flex items-center gap-2 leading-5 sm:gap-2">
             <nav
               className="no-scrollbar hidden items-center gap-6 overflow-x-auto md:flex"
               aria-label={isEnglish ? 'Primary navigation' : '주요 메뉴'}
@@ -57,6 +58,7 @@ const Header = () => {
                 .map((link) => (
                   <Link
                     key={link.title}
+                    aria-current={pathname === link.href ? 'page' : undefined}
                     href={link.href}
                     className="hover:text-primary-600 dark:hover:text-primary-400 text-sm font-medium text-gray-700 transition-colors dark:text-gray-300"
                   >
@@ -68,7 +70,7 @@ const Header = () => {
             <a
               href={localePreferenceHref}
               hrefLang={isEnglish ? 'ko' : 'en'}
-              className="hover:border-primary-400 hover:text-primary-700 dark:hover:text-primary-300 hidden min-h-9 items-center rounded-full border border-gray-300 px-3 text-xs font-semibold transition-colors sm:inline-flex dark:border-gray-700"
+              className="hover:border-primary-400 hover:text-primary-700 dark:hover:text-primary-300 inline-flex min-h-8 items-center rounded-md border border-gray-200 px-2.5 text-xs font-semibold transition-colors dark:border-gray-700"
               aria-label={
                 hasEquivalent
                   ? isEnglish

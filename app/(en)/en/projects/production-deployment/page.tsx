@@ -2,10 +2,9 @@ import ProjectCaseStudy from '@/components/ProjectCaseStudy'
 import { genPageMetadata } from '@/app/seo'
 
 export const metadata = genPageMetadata({
-  title: 'Production Deployment Automation Case Study',
+  title: 'Medical imaging deployment automation',
   description:
     'A case study in making Raspberry Pi and Linux field-device delivery repeatable and observable.',
-  image: '/static/images/project-deployment.svg',
   locale: 'en',
   alternates: {
     canonical: '/en/projects/production-deployment',

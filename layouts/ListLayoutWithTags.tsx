@@ -6,6 +6,7 @@ import { CoreContent } from 'pliny/utils/contentlayer'
 import type { Blog } from 'contentlayer/generated'
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
+import Image from '@/components/Image'
 import { formatDate } from '@/lib/formatDate'
 import tagData from '@/app/generated/tag-data-ko.json'
 import englishTagData from '@/app/generated/tag-data-en.json'
@@ -100,13 +101,13 @@ export default function ListLayoutWithTags({
         <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-400">
           {description ||
             (isEnglish
-              ? 'Selected field notes on applied AI, production software, governance, and the futures these systems may create.'
-              : 'AI 시스템과 거버넌스를 중심으로, 구현을 위한 소프트웨어와 도시·공공 영역의 적용을 기록합니다.')}
+              ? 'Notes on applied AI, testing and the software I build.'
+              : '소프트웨어를 만들며 배운 것과 여행길에서 만난 풍경을 기록합니다.')}
         </p>
       </header>
 
       <div className="mt-12 grid gap-10 border-t border-gray-200 pt-8 lg:grid-cols-[220px_1fr] lg:gap-16 dark:border-gray-800">
-        <aside>
+        <aside className="min-w-0">
           <nav
             aria-label={isEnglish ? 'Writing topics' : '글 주제'}
             className="no-scrollbar flex gap-2 overflow-x-auto pb-2 lg:sticky lg:top-28 lg:flex-col lg:items-start lg:overflow-visible"
@@ -149,11 +150,28 @@ export default function ListLayoutWithTags({
                 : '이 주제의 글이 아직 없습니다.'}
             </p>
           )}
-          <div className="divide-y divide-gray-200 border-y border-gray-200 dark:divide-gray-800 dark:border-gray-800">
+          <div className="divide-y divide-gray-200 border-b border-gray-200 dark:divide-gray-800 dark:border-gray-800">
             {displayPosts.map((post) => {
               const { path, date, title: postTitle, summary, tags, readingTime } = post
+              const thumb = Array.isArray(post.images) ? post.images[0] : post.images
               return (
-                <article key={path} className="py-9 first:pt-7 sm:py-11">
+                <article key={path} className="flow-root py-9 first:pt-7 sm:py-11">
+                  {typeof thumb === 'string' && thumb.startsWith('/') && (
+                    <Link
+                      href={'/' + path}
+                      aria-label={postTitle}
+                      tabIndex={-1}
+                      className="float-right ml-5 hidden sm:block"
+                    >
+                      <Image
+                        src={thumb}
+                        alt=""
+                        width={206}
+                        height={154}
+                        className="aspect-[4/3] rounded-xl object-cover"
+                      />
+                    </Link>
+                  )}
                   <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
                     <time dateTime={date}>{formatDate(date, isEnglish ? 'en-US' : 'ko-KR')}</time>
                     <span aria-hidden="true">·</span>
@@ -163,7 +181,7 @@ export default function ListLayoutWithTags({
                         : `${Math.max(1, Math.round(readingTime?.minutes || 1))}분 읽기`}
                     </span>
                   </div>
-                  <h2 className="font-display mt-4 text-3xl leading-[1.16] tracking-[-0.04em] sm:text-4xl">
+                  <h2 className="font-display mt-4 text-2xl leading-[1.32] tracking-[-0.04em] sm:text-3xl">
                     <Link
                       href={`/${path}`}
                       className="hover:text-primary-700 dark:hover:text-primary-400 transition-colors"
