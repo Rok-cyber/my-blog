@@ -10,6 +10,7 @@ export default function PersonJsonLd({ locale = 'ko' }: { locale?: 'ko' | 'en' }
     mainEntity: {
       '@type': 'Person',
       name: siteMetadata.author,
+      alternateName: '이성록',
       url,
       image: new URL(siteMetadata.profileImage, siteMetadata.siteUrl).toString(),
       jobTitle: 'Software Engineer',
@@ -18,7 +19,7 @@ export default function PersonJsonLd({ locale = 'ko' }: { locale?: 'ko' | 'en' }
         'Applied AI',
         'Production software',
         'AI evaluation',
-        'AI governance',
+        'Test automation',
         'Deployment automation',
       ],
     },

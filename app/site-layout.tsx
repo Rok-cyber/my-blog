@@ -1,4 +1,5 @@
 import 'css/tailwind.css'
+import 'css/portfolio.css'
 import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
@@ -27,7 +28,7 @@ export default function SiteLayout({
       <head>
         <link
           rel="apple-touch-icon"
-          sizes="76x76"
+          sizes="180x180"
           href={`${basePath}/static/favicons/apple-touch-icon.png`}
         />
         <link
@@ -46,11 +47,11 @@ export default function SiteLayout({
         <link
           rel="mask-icon"
           href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
-          color="#a54f36"
+          color="#144cf0"
         />
-        <meta name="msapplication-TileColor" content="#a54f36" />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181715" />
+        <meta name="msapplication-TileColor" content="#144cf0" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1322" />
       </head>
       <body className="bg-gray-50 pl-[calc(100vw-100%)] text-gray-950 antialiased dark:bg-gray-950 dark:text-gray-50">
         <WebSiteJsonLd locale={locale} />

@@ -8,7 +8,7 @@ import PersonJsonLd from '@/components/PersonJsonLd'
 export const metadata = genPageMetadata({
   title: 'About',
   description:
-    'About Seongrok Lee: software engineer, Columbia AI graduate student, and builder of production AI systems.',
+    'Seongrok Lee is a software engineer based in Daegu, South Korea. His work spans medical imaging systems, test automation and applied AI.',
   locale: 'en',
   alternates: {
     canonical: '/en/about',

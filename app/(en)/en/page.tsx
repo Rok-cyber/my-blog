@@ -6,9 +6,9 @@ import { genPageMetadata } from '@/app/seo'
 import { isEnglishPost, isWritingPost } from '@/lib/i18n'
 
 export const metadata = genPageMetadata({
-  title: 'Software Engineer · Applied AI & Production Systems',
+  title: 'Software Engineer · Applied AI & Automation',
   description:
-    'Projects and selected field notes on applied AI, production software, governance, and public futures.',
+    'Seongrok Lee is a software engineer in Daegu, South Korea. Explore his work on medical imaging deployments, AI report validation and VR baseball.',
   locale: 'en',
   alternates: {
     canonical: '/en',

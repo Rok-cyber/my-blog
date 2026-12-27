@@ -6,12 +6,12 @@ import SiteLayout from '@/app/site-layout'
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
-    default: siteMetadata.title,
+    default: '이성록 · Seongrok Lee | 소프트웨어 엔지니어',
     template: `%s | ${siteMetadata.title}`,
   },
   description: siteMetadata.description,
   openGraph: {
-    title: siteMetadata.title,
+    title: '이성록 · Seongrok Lee | 소프트웨어 엔지니어',
     description: siteMetadata.description,
     url: '/',
     siteName: siteMetadata.title,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: siteMetadata.title,
+    title: '이성록 · Seongrok Lee | 소프트웨어 엔지니어',
     card: 'summary_large_image',
     images: [siteMetadata.socialBanner],
   },

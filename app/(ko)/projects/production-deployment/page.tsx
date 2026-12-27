@@ -2,10 +2,9 @@ import ProjectCaseStudy from '@/components/ProjectCaseStudy'
 import { genPageMetadata } from '@/app/seo'
 
 export const metadata = genPageMetadata({
-  title: 'Production Deployment Automation 사례 연구',
+  title: '의료영상 장비 설치 자동화',
   description:
-    'Raspberry Pi와 Linux 장비 배포를 반복 가능하고 관찰 가능한 운영 흐름으로 바꾼 사례입니다.',
-  image: '/static/images/project-deployment.svg',
+    'Raspberry Pi 설정을 자동화해 설치 시간을 줄이고 온라인에서 연결을 확인한 과정입니다.',
   alternates: {
     canonical: '/projects/production-deployment',
     languages: {

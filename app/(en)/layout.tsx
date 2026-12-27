@@ -4,7 +4,7 @@ import siteMetadata from '@/data/siteMetadata'
 import SiteLayout from '@/app/site-layout'
 
 const description =
-  'Projects and selected field notes on applied AI, production software, governance, and public futures.'
+  'Seongrok Lee is a software engineer in Daegu, South Korea. Explore his work on medical imaging deployments, AI report validation and VR baseball.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),

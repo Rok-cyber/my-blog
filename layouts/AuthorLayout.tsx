@@ -11,54 +11,33 @@ interface Props {
 }
 
 export default function AuthorLayout({ children, content, locale = 'ko' }: Props) {
-  const { name, avatar, occupation, company, email, linkedin, github } = content
-  const isEnglish = locale === 'en'
-
+  const { name, avatar, occupation, email, linkedin, github } = content
+  const en = locale === 'en'
   return (
-    <>
-      <div lang={isEnglish ? 'en' : 'ko'} className="py-14 sm:py-20">
-        <div className="max-w-4xl">
-          <p className="eyebrow">About</p>
-          <h1 className="font-display mt-4 text-5xl leading-[1.05] tracking-[-0.055em] sm:text-7xl">
-            {isEnglish ? 'Building AI systems,' : 'AI를 시스템으로 만들고,'}
-            <span className="text-primary-600 dark:text-primary-400 block">
-              {isEnglish ? 'then proving them in the real world.' : '실제 운영에서 검증합니다.'}
-            </span>
-          </h1>
-          <div className="mt-8 flex flex-wrap gap-3 print:hidden">
-            <Link href={isEnglish ? '/en/resume' : '/resume'} className="button-primary">
-              {isEnglish ? 'View résumé' : '이력서 보기'} <span aria-hidden="true">→</span>
-            </Link>
-            <Link href={`mailto:${email}`} className="button-secondary">
-              {isEnglish ? 'Get in touch' : '연락하기'}
-            </Link>
-          </div>
-        </div>
-        <div className="mt-14 grid items-start gap-10 border-t border-gray-200 pt-10 lg:grid-cols-[320px_1fr] lg:gap-16 dark:border-gray-800">
-          <aside className="rounded-2xl bg-gray-100 p-7 dark:bg-gray-900">
-            {avatar && (
-              <Image
-                src={avatar}
-                alt={isEnglish ? `${name} profile` : `${name} 프로필 사진`}
-                width={320}
-                height={320}
-                className="aspect-square w-full rounded-xl object-cover"
-              />
-            )}
-            <h2 className="font-display pt-6 text-3xl tracking-[-0.04em]">{name}</h2>
-            <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-400">{occupation}</p>
-            <p className="mt-1 text-sm leading-6 text-gray-500">{company}</p>
-            <div className="mt-6 flex space-x-4 border-t border-gray-200 pt-5 dark:border-gray-800">
-              <SocialIcon kind="mail" href={`mailto:${email}`} />
-              <SocialIcon kind="github" href={github} />
-              <SocialIcon kind="linkedin" href={linkedin} />
-            </div>
-          </aside>
-          <div className="prose dark:prose-invert max-w-none pb-8 text-[1.06rem] leading-8">
-            {children}
+    <article className="about inner">
+      <div className="profile">
+        {avatar && <Image src={avatar} alt="" width={150} height={150} priority />}
+        <div>
+          <h1>{name}</h1>
+          <p>{occupation}</p>
+          <div className="networks">
+            <SocialIcon kind="mail" href={'mailto:' + email} size={5} />
+            <SocialIcon kind="github" href={github} size={5} />
+            <SocialIcon kind="linkedin" href={linkedin} size={5} />
           </div>
         </div>
       </div>
-    </>
+      <div>
+        <div className="prose dark:prose-invert max-w-none">{children}</div>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href={en ? '/en/resume' : '/resume'} className="button-primary">
+            {en ? 'View resume' : '이력서 보기'} →
+          </Link>
+          <Link href={en ? '/en/research' : '/research'} className="button-secondary">
+            {en ? 'Daegu notes' : '대구 기록'}
+          </Link>
+        </div>
+      </div>
+    </article>
   )
 }

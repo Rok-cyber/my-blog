@@ -42,8 +42,8 @@ export default async function Page(props: { params: Promise<{ page: string }> })
       posts={posts}
       initialDisplayPosts={initialDisplayPosts}
       pagination={pagination}
-      title="AI·소프트웨어 글"
-      description="응용 AI와 운영 소프트웨어를 평가, 보안, 거버넌스의 관점에서 검토합니다."
+      title="블로그"
+      description="소프트웨어를 만들며 배운 것과 여행길에서 만난 풍경을 기록합니다."
       restrictTopicsToPosts
     />
   )

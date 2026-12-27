@@ -66,8 +66,7 @@ const rss = () => {
   const publishedPosts = allBlogs.filter((post) => post.draft !== true)
   const koreanPosts = publishedPosts.filter((post) => post.language !== 'en')
   const englishPosts = publishedPosts.filter((post) => post.language === 'en')
-  const englishDescription =
-    'Selected field notes on applied AI, production software, governance, and public futures.'
+  const englishDescription = 'Notes on applied AI, testing and the software I build.'
 
   rmSync(path.join(outputFolder, 'tags'), { recursive: true, force: true })
   rmSync(path.join(outputFolder, 'en/tags'), { recursive: true, force: true })

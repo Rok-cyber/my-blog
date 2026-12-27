@@ -5,24 +5,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans:
-    'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic',
-    ui-sans-serif, system-ui, sans-serif;
-  --font-display:
-    'Noto Serif KR', 'Nanum Myeongjo', AppleMyungjo, Batang, 'Iowan Old Style', Georgia, ui-serif,
-    serif;
+  --font-sans: 'Geist', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 
-  --color-primary-50: #fcf5f2;
-  --color-primary-100: #f7e8e1;
-  --color-primary-200: #efd0c3;
-  --color-primary-300: #e3ad98;
-  --color-primary-400: #d88e71;
-  --color-primary-500: #cc785c;
-  --color-primary-600: #b96448;
-  --color-primary-700: #a04f38;
-  --color-primary-800: #843f30;
-  --color-primary-900: #6d372c;
-  --color-primary-950: #3a1914;
+  --color-primary-50: #eff5ff;
+  --color-primary-100: #dce8ff;
+  --color-primary-200: #bfd4ff;
+  --color-primary-300: #92baff;
+  --color-primary-400: #70a3ff;
+  --color-primary-500: #427cff;
+  --color-primary-600: #245aff;
+  --color-primary-700: #144cf0;
+  --color-primary-800: #153dc0;
+  --color-primary-900: #1e378e;
+  --color-primary-950: #102153;
 
   --color-accent-50: #effaf7;
   --color-accent-100: #d8f2ec;
@@ -35,17 +32,17 @@
   --color-accent-800: #275149;
   --color-accent-900: #23433e;
 
-  --color-gray-50: #faf9f5;
-  --color-gray-100: #f5f0e8;
-  --color-gray-200: #e6dfd8;
-  --color-gray-300: #d2cac1;
-  --color-gray-400: #aaa198;
-  --color-gray-500: #78736d;
-  --color-gray-600: #5b5752;
-  --color-gray-700: #45413d;
-  --color-gray-800: #2d2a27;
-  --color-gray-900: #252320;
-  --color-gray-950: #181715;
+  --color-gray-50: #ffffff;
+  --color-gray-100: #f3f6fa;
+  --color-gray-200: #e2e7ee;
+  --color-gray-300: #c6cedb;
+  --color-gray-400: #939eb0;
+  --color-gray-500: #637084;
+  --color-gray-600: #4b586e;
+  --color-gray-700: #374359;
+  --color-gray-800: #222d42;
+  --color-gray-900: #151d2e;
+  --color-gray-950: #0c1322;
 
   --line-height-11: 2.75rem;
   --line-height-12: 3rem;
@@ -154,7 +151,7 @@
 
     & :where(h1, h2, h3, h4) {
       font-family: var(--font-display);
-      font-weight: 500;
+      font-weight: 650;
       letter-spacing: -0.035em;
     }
 
@@ -289,14 +286,14 @@ input:-webkit-autofill:focus {
   html,
   body {
     background: white !important;
-    color: #181715 !important;
+    color: #0c1322 !important;
   }
 
   .resume-page {
     padding-block: 0 !important;
   }
 
-  .resume-page section,
+  .resume-page .entry,
   .resume-page aside {
     break-inside: avoid;
   }

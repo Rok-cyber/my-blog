@@ -2,10 +2,9 @@ import ProjectCaseStudy from '@/components/ProjectCaseStudy'
 import { genPageMetadata } from '@/app/seo'
 
 export const metadata = genPageMetadata({
-  title: 'HTP AI Reflection Platform 사례 연구',
+  title: 'HTP Mind Mirror · AI 리포트 검증',
   description:
-    '구조화된 AI 리포트, 관리자 QA, 비진단 언어 원칙을 연결한 Applied AI 제품 사례 연구입니다.',
-  image: 'https://raw.githubusercontent.com/Rok-cyber/HTP_Mind_Mirror/main/screenshot/2.png',
+    '그림과 답변을 바탕으로 AI가 쓴 자기 성찰 리포트의 문장별 근거를 대조하는 과정입니다.',
   alternates: {
     canonical: '/projects/htp-ai-reflection',
     languages: {
