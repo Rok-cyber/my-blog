@@ -83,7 +83,7 @@ export function caseStudies(en: boolean) {
             ],
             [
               'From field requests to tests',
-              'I documented customer requests for the R&D team, updated the ERP and monitoring interfaces, and maintained the SQL files for database changes. I wrote over 200 Playwright end-to-end tests and identified five defects.',
+              'I documented customer requests for the R&D team, updated the ERP and monitoring interfaces, and maintained the SQL files for database changes. I wrote 200+ Playwright end-to-end tests and identified five defects.',
             ],
             [
               'When an MRI stopped',

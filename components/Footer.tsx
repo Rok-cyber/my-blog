@@ -33,7 +33,7 @@ export default function Footer({ locale }: { locale: SiteLocale }) {
             <SocialIcon kind="instagram" href={siteMetadata.instagram} size={5} />
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-400">
-            <Link href={isEnglish ? '/en/blog' : '/blog'}>{isEnglish ? 'Writing' : '글'}</Link>
+            <Link href={isEnglish ? '/en/blog' : '/blog'}>{isEnglish ? 'Writing' : '블로그'}</Link>
             <Link href={isEnglish ? '/en/projects' : '/projects'}>
               {isEnglish ? 'Projects' : '프로젝트'}
             </Link>
@@ -42,19 +42,13 @@ export default function Footer({ locale }: { locale: SiteLocale }) {
             </Link>
             {!isEnglish && <Link href="/learning">학습 노트</Link>}
             <Link href={isEnglish ? '/en/resume' : '/resume'}>
-              {isEnglish ? 'Résumé' : '이력서'}
+              {isEnglish ? 'Resume' : '이력서'}
             </Link>
             <Link href={isEnglish ? '/en/about' : '/about'}>{isEnglish ? 'About' : '소개'}</Link>
           </div>
           <p className="text-xs text-gray-500">
             © {new Date().getFullYear()} {siteMetadata.author} · Daegu, Korea
           </p>
-          <Link
-            className="mt-4 inline-block text-lg text-gray-300 hover:text-white"
-            href={'mailto:' + siteMetadata.email}
-          >
-            {siteMetadata.email} ↗
-          </Link>
         </div>
       </div>
     </footer>

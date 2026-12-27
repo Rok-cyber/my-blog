@@ -170,6 +170,7 @@ export default function Field({ en }: { en: boolean }) {
         <canvas
           ref={canvas}
           role="img"
+          title={en ? 'Drag to rotate' : '드래그해서 회전하기'}
           aria-label={
             en
               ? 'A wire sculpture. Drag to rotate.'
